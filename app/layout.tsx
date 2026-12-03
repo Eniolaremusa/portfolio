@@ -24,19 +24,19 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Eniola Glory — Product Designer",
-    template: "%s — Eniola Glory, Product Designer",
+    default: "Eniola Aigbokhaode — Product Designer",
+    template: "%s — Eniola Aigbokhaode, Product Designer",
   },
   description: heroContent.bio,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "Eniola Glory — Product Designer",
+    title: "Eniola Aigbokhaode — Product Designer",
     description: heroContent.bio,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eniola Glory — Product Designer",
+    title: "Eniola Aigbokhaode — Product Designer",
     description: heroContent.bio,
   },
   icons: {

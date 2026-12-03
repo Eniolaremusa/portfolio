@@ -61,7 +61,7 @@ export async function generateMetadata({
   if (!meta) return {};
   const images = meta.image
     ? [{ url: encodeURI(meta.image), alt: meta.imageAlt ?? meta.title }]
-    : [{ url: "/opengraph-image.png", alt: "Eniola Glory — Product Designer" }];
+    : [{ url: "/opengraph-image.png", alt: "Eniola Aigbokhaode — Product Designer" }];
   return {
     title: meta.title,
     description: meta.description,

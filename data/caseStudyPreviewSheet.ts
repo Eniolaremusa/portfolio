@@ -98,7 +98,7 @@ export const caseStudyPreviewContent: Record<
       },
       {
         label: "IMPACT",
-        body: "Increased signup completion by 40% and reached 3,000+ families within three months.",
+        body: "Increased signup completion by 40% and reached 3,000+ signups in the first three weeks.",
       },
     ],
   },
