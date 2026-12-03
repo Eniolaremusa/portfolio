@@ -1,4 +1,5 @@
 import { CaseStudyTextCtaContent } from "@/components/CaseStudyTextCta";
+import { LazyLoopVideo } from "@/components/home/LazyLoopVideo";
 import {
   personalExplorations,
   personalExplorationsHeading,
@@ -15,19 +16,14 @@ function PersonalExplorationRow({
       target="_blank"
       rel="noopener noreferrer"
       className="group exploration-row flex w-full min-w-0 flex-col gap-6 min-[768px]:flex-row min-[768px]:items-center min-[768px]:gap-12"
-      aria-label={`${exploration.title} — explore prototype`}
+      aria-label={`${exploration.title}: explore prototype (opens in a new tab)`}
     >
       <div className="card-hover-press relative aspect-[2/1] w-full shrink-0 overflow-hidden bg-light-image-bg min-[768px]:aspect-auto min-[768px]:h-[280px] min-[768px]:w-[70%] min-[768px]:max-w-[918px]">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
+        <LazyLoopVideo
+          src={exploration.video}
+          poster={exploration.poster}
           className="card-hover-press-media size-full object-cover"
-          aria-hidden
-        >
-          <source src={encodeURI(exploration.video)} type="video/mp4" />
-        </video>
+        />
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-center min-[768px]:max-w-[calc(30%-0px)] min-[768px]:flex-[0_1_30%]">

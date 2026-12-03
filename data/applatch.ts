@@ -6,7 +6,7 @@ export const applatch: CaseStudy = {
   slug: "applatch",
   title: "Applatch",
   description:
-    "Educational app that turns learning into earned screen time by combining quizzes, rewards, and parental controls to help children build consistent learning habits.",
+    "An educational app where kids earn screen time by learning, through quizzes, rewards and parental controls. Lifted sign-up completion by 40% and won at the UK Startup Awards.",
   eyebrow: "APPLATCH KIDS CASE STUDY",
   headline: "Designing learning that children actually wanted to return to.",
   intro:
@@ -63,7 +63,7 @@ export const applatch: CaseStudy = {
     },
   ],
   constraints:
-    "Rewards system. Kids could redeem points for time or gifts. Scoped, never shipped, engineering bandwidth ran out. Shipped as a visible \"coming soon\" instead of hiding it, since kids had already asked for it during early school visits.\n\nParent-voice narration. Cut for cost and development time.\n\nMessage screenshotting for trigger words. Blocked by platform privacy restrictions.",
+    "Rewards system. Kids could redeem points for time or gifts. Scoped, but engineering bandwidth ran out before it was built. Rather than hide it, we kept it visible as a \"coming soon\" tile, since kids had already asked for it during early school visits.\n\nParent-voice narration. Cut for cost and development time.\n\nMessage screenshotting for trigger words. Blocked by platform privacy restrictions.",
   constraintsTitle: "Designing Within Constraints",
   takeaways:
     "Redesigned onboarding lifted sign-up completion by 40%.\n\nReached 3,000+ signups in the first three weeks.\n\nBTA Awards UK finalist, 2025.\n\nWinner, Education and Training category, UK Startup Awards.",

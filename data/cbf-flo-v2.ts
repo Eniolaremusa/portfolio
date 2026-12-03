@@ -8,9 +8,9 @@ export const cbfFloV2: CaseStudyV2 = {
   hero: {
     eyebrow: "CBF FLO CASE STUDY",
     headline:
-      "Cutting estimate creation from 60 minutes to 15 for a B2B cleaning software",
+      "Cutting estimate creation from up to an hour to 15 minutes in B2B cleaning software",
     intro:
-      "I rebuilt how a lead becomes a priced, scheduled, paid customer for commercial cleaning companies",
+      "I rebuilt how a lead becomes a priced, scheduled, paid customer for commercial cleaning companies.",
     role: "Founding Product designer",
     team: "Founder & 2 engineers",
     timeline: "6 months",
@@ -22,7 +22,7 @@ export const cbfFloV2: CaseStudyV2 = {
     heroHeight: 1074,
   },
   quickSummary: {
-    title: "Quick Summary - If you’re in a rush",
+    title: "Quick summary — if you’re in a rush",
     columns: [
       {
         label: "HIGHLIGHTS",
@@ -45,19 +45,19 @@ export const cbfFloV2: CaseStudyV2 = {
         items: [
           "Up to 66% faster estimate creation",
           "20% fewer same-day reassignments",
-          "Payroll cycle reduced from several hours → 1–2 hrs",
+          "Payroll cycle cut from several hours to 1–2 hours",
         ],
       },
     ],
   },
   businessProblem: {
-    title: "CBF FLO’s business problem",
+    title: "CBF Flo’s business problem",
     problems: [
       { text: "Manual data entry delayed property pricing." },
-      { text: "Estimates were priced differently depending on who wrote IT" },
+      { text: "Estimates were priced differently depending on who wrote it." },
       { text: "Managers scheduled cleaners without proper visibility." },
       {
-        text: "Failed payments & missed check-ins caused endless support tickets",
+        text: "Failed payments & missed check-ins caused endless support tickets.",
       },
     ],
     solutions: [
@@ -68,11 +68,11 @@ export const cbfFloV2: CaseStudyV2 = {
     ],
   },
   research: {
-    title: "Research - How did we figure out what to build for the users?",
+    title: "Research — how we figured out what to build",
     primaryResearch:
-      "Interviews with the people running the business day to day; sales, scheduling and finance over 3 weeks in April 2025. Turned their insights into these three personas below.",
+      "Interviews with the people running the business day to day (sales, scheduling and finance) over 3 weeks in April 2025. Their insights became the three personas below.",
     secondaryResearch:
-      "Looked at how existing cleaning-ops and field-service tools like maid central handled maps and availability, to see what to borrow & what to avoid.",
+      "Looked at how existing cleaning-ops and field-service tools like MaidCentral handled maps and availability, to see what to borrow & what to avoid.",
     personas: [
       {
         label: "SALES MANAGER",
@@ -93,8 +93,8 @@ export const cbfFloV2: CaseStudyV2 = {
         height: 356,
         pain: "Pain — holds availability, capacity and drive time in their head for every assignment.",
         consequence:
-          "Consequence —  bad assignments surface the morning of, forcing same-day fixes.",
-        need: "Need —see availability, capacity, and drive time together, but still make the final call themselves",
+          "Consequence — bad assignments surface the morning of, forcing same-day fixes.",
+        need: "Need — see availability, capacity, and drive time together, but still make the final call themselves.",
       },
       {
         label: "FINANCE MANAGER",
@@ -104,13 +104,13 @@ export const cbfFloV2: CaseStudyV2 = {
         height: 356,
         pain: "Pain — reconciles scheduled vs. actual time by hand, and chases failed payments with no set process.",
         consequence:
-          "Consequence —  payroll takes hours per cycle; failed payments become open-ended risk.",
+          "Consequence — payroll takes hours per cycle; failed payments become open-ended risk.",
         need: "Need — a staged payout process and a configurable response to non-payment.",
       },
     ],
   },
   productStrategy: {
-    title: "Product Strategy - Deciding what was needed for Phase 1",
+    title: "Product strategy — deciding what Phase 1 needed",
     phase1: {
       title: "Phase 1",
       items: [
@@ -141,9 +141,9 @@ export const cbfFloV2: CaseStudyV2 = {
     mobileHeight: 918,
   },
   roleFlowsIntro: {
-    title: "Creating the new system flow by designing for each role. .",
+    title: "Designing the new system flow, one role at a time",
     description:
-      "Three personas, one shared customer journey. Tradeoffs, constraints and edges cases live inside each one.",
+      "Three personas, one shared customer journey. Tradeoffs, constraints and edge cases live inside each one.",
   },
   roles: [
     {
@@ -156,13 +156,13 @@ export const cbfFloV2: CaseStudyV2 = {
       flowWidth: 1782,
       flowHeight: 1008,
       impactLine:
-        "Estimate creation: 30–60 min → 15–20 min · pricing error down 20%",
+        "Estimate creation: 30–60 min → 15–20 min · pricing errors down 20%",
       decisions: [
         {
           title: "Property data gathered by hand, every time",
           body: "Every estimate required square footage, rooms, and stories. Looking that up manually cost roughly ten minutes before pricing could begin. So we integrated Zillow for a faster workflow.",
           tradeoffCallout:
-            "Tradeoff: When Zillow has nothing: a clean manual-entry path opens instead of a dead end. The system never blocks the sales manager.",
+            "Tradeoff: Zillow doesn’t cover every property. When it returns nothing, a clean manual-entry path opens instead of a dead end, so the sales manager is never blocked.",
           options: [
             {
               label: "OPTION 1",
@@ -189,17 +189,17 @@ export const cbfFloV2: CaseStudyV2 = {
             },
           ],
           imageCaption:
-            "Slide 1 with zillow integrations, slide 2 with manual workflow",
+            "Zillow auto-fills property details; when it has no data, the manual-entry fallback takes over.",
         },
         {
           title: "Moving pricing out of people's heads",
           body: "The same job could be quoted differently depending on who wrote the estimate. A master pricing model now calculates a consistent price from property and service attributes.",
           tradeoffCallout:
-            "Tradeoff: Standardized logic made the table denser → color coding added as secondary affordance to preserve context while scrolling",
+            "Tradeoff: Standardized logic made the table denser, so color coding was added as a secondary cue to preserve context while scrolling.",
           options: [
             {
               label: "OPTION 1",
-              text: "Hard-code every price combination — rigid, breaks the first time a rate changes",
+              text: "Hard-code every price combination; rigid, and breaks the first time a rate changes",
             },
             {
               label: "OPTION 2",
@@ -219,7 +219,7 @@ export const cbfFloV2: CaseStudyV2 = {
       ],
     },
     {
-      title: "Scheduling  Manager",
+      title: "Scheduling Manager",
       description:
         "Assigning a cleaner is not one decision. It is availability, capacity, drive time, and efficiency considered together. Managers were holding all of it in their heads and correcting bad assignments the morning of the job.",
       flowImage: asset("schedule flow.png"),
@@ -231,13 +231,13 @@ export const cbfFloV2: CaseStudyV2 = {
       decisions: [
         {
           title: "Turning operational data into decision support",
-          body: "Every estimate required square footage, rooms, and stories. Looking that up manually cost roughly ten minutes before pricing could begin. So we integrated Zillow for a faster workflow.",
+          body: "The data managers needed (availability, capacity, drive time, efficiency) already existed, just never in one place. Each matching cleaner is now ranked with five projected metrics, so the tradeoffs are visible at the moment of assignment.",
           tradeoffCallout:
-            "Tradeoff: surfacing every matched cleaner with five projected metrics can turn a fast decision into a harder one due to choice fatigue",
+            "Tradeoff: Surfacing every matched cleaner with five projected metrics can turn a fast decision into a slower one through choice fatigue.",
           options: [
             {
               label: "OPTION 1",
-              text: "Auto-assign the top-ranked cleaner; removes context managers actually have, like a client relationship",
+              text: "Auto-assign the top-ranked cleaner; ignores context only managers have, like a client relationship",
             },
             {
               label: "OPTION 2",
@@ -256,7 +256,7 @@ export const cbfFloV2: CaseStudyV2 = {
         },
         {
           title: "The same filter, rebuilt every morning",
-          body: "Managers face different scenarios throughout the week; under-capacity cleaners, jobs clustered in one zone, tight drive-time windows, end-of-day returns home. Rebuilding the same filters every time was pure friction.",
+          body: "Managers face different scenarios throughout the week: under-capacity cleaners, jobs clustered in one zone, tight drive-time windows, end-of-day returns home. Rebuilding the same filters every time was pure friction.",
           decisionCallout:
             "Decision: Let managers name and save their own filtered views, reused on demand",
           tradeoffCallout:
@@ -279,7 +279,7 @@ export const cbfFloV2: CaseStudyV2 = {
       ],
     },
     {
-      title: "Finance  Manager",
+      title: "Finance Manager",
       description:
         "A signed estimate is not revenue until the charge succeeds. A completed visit is not a paycheck until the data has been validated. Both needed designed states, not support tickets.",
       flowImage: asset("Finance flow.png"),
@@ -293,7 +293,7 @@ export const cbfFloV2: CaseStudyV2 = {
           title: "Failed payments had no consistent follow-up",
           body: "Failure had to be a first-class path. Different businesses also tolerate different levels of risk, so the response could not be a single hard-coded rule.",
           tradeoffCallout:
-            "Tradeoff: one hard rule is simpler; a configurable one respects different risk tolerance",
+            "Tradeoff: One hard rule is simpler; a configurable one respects different risk tolerances.",
           options: [
             {
               label: "OPTION 1",
@@ -301,7 +301,7 @@ export const cbfFloV2: CaseStudyV2 = {
             },
             {
               label: "OPTION 2",
-              text: "No automated action, flag for manual follow-up; back to the manual burden this was meant to remove",
+              text: "No automated action, just a flag for manual follow-up; back to the burden this was meant to remove",
             },
             {
               label: "OPTION 3",
@@ -322,9 +322,9 @@ export const cbfFloV2: CaseStudyV2 = {
           title: "Payroll — messy data to validated payout",
           body: "Scheduled time, actual time, revenue, and tips all come from the same visit record. None of it could skip review before money moved.",
           decisionCallout:
-            "Decision: batch-validate appointments before payout, instead of single processing",
+            "Decision: Batch-validate appointments before payout instead of processing them one by one",
           tradeoffCallout:
-            "Tradeoff: faster than line-by-line review, but still needs a manager's sign-off before it reaches QuickBooks,",
+            "Tradeoff: Faster than line-by-line review, but still needs a manager's sign-off before it reaches QuickBooks.",
           images: [
             {
               src: asset("Payroll.png"),
@@ -341,9 +341,9 @@ export const cbfFloV2: CaseStudyV2 = {
     title: "What changed",
     stats: [
       { value: "66%", label: "Faster estimate creation" },
-      { value: "20%", label: "decrease in Same-day reassignments" },
-      { value: "1-2hrs", label: "faster payroll per cycle" },
-      { value: "20%", label: "pricing errors & rework" },
+      { value: "20%", label: "Fewer same-day reassignments" },
+      { value: "1–2 hrs", label: "Payroll per cycle (from several hours)" },
+      { value: "20%", label: "Fewer pricing errors & rework" },
     ],
   },
 };

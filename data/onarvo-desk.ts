@@ -6,7 +6,7 @@ export const onarvoDesk: OnarvoDesk = {
   slug: "onarvo-desk",
   title: "Onarvo Desk",
   description:
-    "Rebuilding Onarvo Front Desk from a basic ticket list into a full-context agent workspace with AI and automation support for a 30+ person care company.",
+    "Rebuilt Onarvo Front Desk from a basic ticket list into a full-context support workspace for a 30+ person care company, cutting first response time by 62%.",
   hero: {
     eyebrow: "ONARVO FRONT DESK CASE STUDY",
     headline: "Cut average first response time from 4 hours to 1.5 hours",
@@ -23,7 +23,7 @@ export const onarvoDesk: OnarvoDesk = {
     heroHeight: 1200,
   },
   quickSummary: {
-    title: "Quick Summary - If you're in a rush",
+    title: "Quick summary — if you're in a rush",
     columns: [
       {
         label: "GOALS",
@@ -39,7 +39,7 @@ export const onarvoDesk: OnarvoDesk = {
         label: "SOLUTIONS",
         variant: "solutions",
         items: [
-          "A two column conversation-plus-context layout",
+          "A two-column conversation-plus-context layout",
           "Related tickets + team-scoped privacy",
           "Macros + conditional workflows",
           "AI summaries and basic reporting",
@@ -61,7 +61,7 @@ export const onarvoDesk: OnarvoDesk = {
     subtitle:
       "Here's what changed underneath everything else in this case study.",
     beforeLabel: "What agents could not do",
-    afterLabel: "REDESIGNING FOR Agent CONTEXT + automation",
+    afterLabel: "REDESIGNING FOR AGENT CONTEXT + AUTOMATION",
     before: [
       { text: "Single-column ticket details view" },
       { text: "No in-ticket conversation or reply" },
@@ -101,11 +101,11 @@ export const onarvoDesk: OnarvoDesk = {
       },
       {
         lead: "Inconsistencies across all three:",
-        body: "AI summarization was rare, and macro or workflow support varied, some had one, some had the others.",
+        body: "AI summarization was rare, and macro and workflow support varied: some had one, some the other.",
       },
       {
         lead: "Audits were uncommon:",
-        body: "No clear audit trail of who changed what and when",
+        body: "no clear trail of who changed what, and when.",
       },
     ],
   },
@@ -131,7 +131,7 @@ export const onarvoDesk: OnarvoDesk = {
         },
       ],
       tradeoffCallout:
-        "Tradeoff: Solving for context created a privacy problem the original design didn't have. Teams fixed it.",
+        "Tradeoff: Solving for context created a privacy problem the original design didn't have. Team-scoped visibility fixed it.",
       image: {
         src: asset("Context cards.png"),
         alt: "Onarvo Front Desk context panel with related tickets and contact details",
@@ -153,7 +153,7 @@ export const onarvoDesk: OnarvoDesk = {
         {
           label: "OPTION 2",
           variant: "decision",
-          text: "Decision: Color-coded by source, plus a label - purple for the customer, none for the team, black with an icon.",
+          text: "Decision: Color-coded by source, plus a label: purple for the customer, neutral for the team, and black with an icon for AI.",
         },
       ],
       tradeoffCallout:

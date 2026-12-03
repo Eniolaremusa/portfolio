@@ -55,7 +55,7 @@ export function getHomepageCaseStudy(slug: string): CaseStudy | undefined {
       slug: "deploy-design-system",
       title: "Deploy Design System",
       description:
-        "A comprehensive Figma component library covering foundational styles, interface components, and complex application patterns.",
+        "A Figma component library of 30+ component types, from foundational styles to data-heavy application patterns.",
       role: "Product designer",
       team: "Deploy",
       timeline: "Ongoing",

@@ -15,10 +15,22 @@ const crimsonPro = Crimson_Pro({
   variable: "--font-crimson-pro",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "Eniola Glory — Product Designer",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Eniola Glory — Product Designer",
+    template: "%s — Eniola Glory, Product Designer",
+  },
   description: heroContent.bio,
+  alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
     title: "Eniola Glory — Product Designer",
     description: heroContent.bio,
   },

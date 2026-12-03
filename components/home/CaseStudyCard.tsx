@@ -10,6 +10,10 @@ import {
   homeCaseStudyCardImagesMobile,
 } from "@/data/home";
 import type { CaseStudy } from "@/data/types";
+import {
+  getCaseStudyPreviewHeaderCta,
+  isCaseStudyPreviewSheetSlug,
+} from "@/data/caseStudyPreviewSheet";
 import { caseStudyImageUnoptimized } from "@/lib/caseStudyImage";
 
 const PADDED_IMAGE_SLUGS = new Set([
@@ -158,13 +162,35 @@ export function CaseStudyCard({
   ) : null;
 
   if (usePreviewSheet) {
+    // Real link so cmd/ctrl/middle-click, "open in new tab" and crawlers reach the
+    // full page; a plain left click opens the quick preview drawer instead.
+    const previewHref = isCaseStudyPreviewSheetSlug(study.slug)
+      ? getCaseStudyPreviewHeaderCta(study.slug).href
+      : href;
+    const isExternal = /^https?:\/\//.test(previewHref);
     return (
       <div className="flex w-full min-w-0 flex-col gap-card-gap">
-        <button
-          type="button"
-          onClick={onReadCaseStudy}
-          aria-label={`Open ${study.title} case study preview`}
-          className="group flex w-full min-w-0 cursor-pointer flex-col gap-card-gap border-0 bg-transparent p-0 text-left"
+        <a
+          href={previewHref}
+          {...(isExternal
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
+          onClick={(event) => {
+            if (
+              event.button !== 0 ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            ) {
+              return;
+            }
+            event.preventDefault();
+            onReadCaseStudy();
+          }}
+          aria-haspopup="dialog"
+          aria-label={`${study.title}: open case study preview`}
+          className="group flex w-full min-w-0 cursor-pointer flex-col gap-card-gap text-left"
         >
           {image}
           <div className="flex flex-col gap-2">
@@ -175,7 +201,7 @@ export function CaseStudyCard({
               </span>
             </div>
           </div>
-        </button>
+        </a>
         {prototypeCta ? (
           <div className="flex flex-col gap-1.5 min-[496px]:flex-row min-[496px]:flex-wrap min-[496px]:gap-x-5 min-[496px]:gap-y-1">
             {prototypeCta}

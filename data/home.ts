@@ -9,7 +9,7 @@ export const siteConfig = {
 export const heroContent = {
   headline:
     "Designing products that feel intuitive & human, especially in complex, regulated industries.",
-  bio: "I work across product strategy, UX, and interaction design, taking products from early ideas to thoughtful, scalable experiences. Lately, I've been spending more time in Cursor and Codex, exploring how far I can take my design ideas beyond Figma.",
+  bio: "I work across product strategy, UX, and interaction design, taking products from early idea to shipped, scalable experience. Lately I've been building in Cursor and Codex too, taking my designs beyond Figma; I designed and built this site.",
   reachOutLabel: "{Reach out to me}",
   clientsLabel: "Designed websites and products for:",
   clients: [
@@ -51,6 +51,7 @@ export interface PersonalExploration {
   title: string;
   description: string;
   video: string;
+  poster: string;
   prototypeUrl: string;
 }
 
@@ -64,7 +65,8 @@ export const personalExplorations: PersonalExploration[] = [
     title: "FarmAI",
     description:
       "Discover which crops are best suited to a piece of farmland using simulated USDA soil data.",
-    video: "/Explorations/farm ai framer.mp4",
+    video: "/Explorations/farm-ai.mp4",
+    poster: "/Explorations/farm-ai-poster.jpg",
     prototypeUrl: "https://farm-ai-mu.vercel.app/",
   },
   {
@@ -72,7 +74,8 @@ export const personalExplorations: PersonalExploration[] = [
     title: "Font Selector",
     description:
       "Find fonts that match your style by adjusting characteristics like warmth, presence, width, and serifness.",
-    video: "/Explorations/Font selector.mp4",
+    video: "/Explorations/font-selector.mp4",
+    poster: "/Explorations/font-selector-poster.jpg",
     prototypeUrl: "https://font-selector-phi.vercel.app/",
   },
   {
@@ -80,7 +83,8 @@ export const personalExplorations: PersonalExploration[] = [
     title: "Stock Purchase",
     description:
       "Explore buying stocks on the web, from selecting a stock and entering an amount to completing a purchase.",
-    video: "/Explorations/Stock Linkedin.mp4",
+    video: "/Explorations/stock-purchase.mp4",
+    poster: "/Explorations/stock-purchase-poster.jpg",
     prototypeUrl: "https://stock-purchase-amber.vercel.app/",
   },
 ];

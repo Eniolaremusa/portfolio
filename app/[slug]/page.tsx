@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyLayout } from "@/components/case-study/CaseStudyLayout";
 import { OnarvoDeskLayout } from "@/components/case-study/onarvo/OnarvoDeskLayout";
@@ -17,6 +18,68 @@ export function generateStaticParams() {
     .filter((slug, index, slugs) => slugs.indexOf(slug) === index)
     .filter((slug) => !isHiddenCaseStudySlug(slug))
     .map((slug) => ({ slug }));
+}
+
+function getCaseStudyMeta(
+  slug: string,
+): { title: string; description: string; image?: string; imageAlt?: string } | null {
+  if (isHiddenCaseStudySlug(slug)) return null;
+  if (slug === cbfFloV2.slug) {
+    return {
+      title: `${cbfFloV2.title} case study`,
+      description: `${cbfFloV2.hero.headline}. ${cbfFloV2.hero.intro}`,
+      image: cbfFloV2.hero.heroImage,
+      imageAlt: cbfFloV2.hero.heroAlt,
+    };
+  }
+  if (slug === onarvoDesk.slug) {
+    return {
+      title: `${onarvoDesk.title} case study`,
+      description: `${onarvoDesk.hero.headline}. ${onarvoDesk.description}`,
+      image: onarvoDesk.hero.heroImage,
+      imageAlt: onarvoDesk.hero.heroAlt,
+    };
+  }
+  const study = getCaseStudy(slug);
+  if (!study) return null;
+  const hero = study.images.hero[0];
+  return {
+    title: `${study.title} case study`,
+    description: study.headline
+      ? `${study.headline} ${study.description}`
+      : study.description,
+    // Social platforms don't render SVG previews; fall back to the site image.
+    image: hero && !hero.toLowerCase().endsWith(".svg") ? hero : undefined,
+  };
+}
+
+export async function generateMetadata({
+  params,
+}: CaseStudyPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const meta = getCaseStudyMeta(slug);
+  if (!meta) return {};
+  const images = meta.image
+    ? [{ url: encodeURI(meta.image), alt: meta.imageAlt ?? meta.title }]
+    : [{ url: "/opengraph-image.png", alt: "Eniola Glory — Product Designer" }];
+  return {
+    title: meta.title,
+    description: meta.description,
+    alternates: { canonical: `/${slug}` },
+    openGraph: {
+      type: "article",
+      title: meta.title,
+      description: meta.description,
+      url: `/${slug}`,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images,
+    },
+  };
 }
 
 function CaseStudyPlaceholder({ title }: { title: string }) {

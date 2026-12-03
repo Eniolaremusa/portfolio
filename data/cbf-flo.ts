@@ -4,7 +4,7 @@ export const cbfFlo: CaseStudy = {
   slug: "cbf-flo-v1",
   title: "CBF Flo",
   description:
-    "An all-in-one platform that helps cleaning companies manage scheduling, staff, customers, payroll, and day-to-day operations from a single system.",
+    "An operations platform for commercial cleaning companies, bringing scheduling, staff, payroll and payments into one system. Cut estimate creation from up to an hour to 15 minutes.",
   eyebrow: "CBF FLO CASE STUDY",
   headline: "Operations platform for commercial cleaning businesses.",
   intro:
