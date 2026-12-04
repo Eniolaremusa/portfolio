@@ -13,7 +13,7 @@ import { RdShell } from "@/components/redesign/RdShell";
 export const metadata: Metadata = {
   title: "Onarvo Care case study",
   description:
-    "Revisiting the medication flow I designed for a home care platform, and redesigning it the way I would today.",
+    "Revisiting the medication history workflow I built for Onarvo Care in 2022, and how I would rethink its problems today.",
   alternates: { canonical: "/onarvo-care" },
 };
 
@@ -42,7 +42,7 @@ export default function OnarvoCarePage() {
       <ArticleLayout toc={toc}>
         <ArticleHeader
           title="Onarvo Care"
-          deck="Revisiting the medication flow I designed for a home care platform, and redesigning it the way I would today."
+          deck="Revisiting the medication history workflow I built for Onarvo Care in 2022, and how I would rethink its problems today."
           meta={[
             { label: "Role", value: "Product designer" },
             { label: "Project", value: "Self-initiated redesign" },
