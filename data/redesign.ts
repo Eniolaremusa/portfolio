@@ -151,7 +151,7 @@ export const artifacts: Artifact[] = [
     description: "An expense checked against company policy, with an assistant for follow-up questions.",
     poster: "/Explorations/expense-summary-poster.webp",
     video: "/Explorations/expense-summary.mp4",
-    ratio: "3452 / 2160",
+    ratio: "1600 / 1002",
     aspect: "16 / 10",
   },
   {
