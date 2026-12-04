@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Toc, type TocItem } from "@/components/article/Toc";
+import { BoldArrow } from "@/components/redesign/Icons";
 import "@/app/article.css";
 
 /** Two columns on wide screens: a sticky contents list and the article. */
@@ -161,7 +162,10 @@ export function NextProject({ href, title, summary }: { href: string; title: str
     <Link href={href} className="ar-next">
       <span className="ar-next-label">Next case study</span>
       <span className="ar-next-title">
-        {title} <span aria-hidden>→</span>
+        {title}{" "}
+        <span aria-hidden>
+          <BoldArrow dir="right" />
+        </span>
       </span>
       <span className="ar-next-summary">{summary}</span>
     </Link>

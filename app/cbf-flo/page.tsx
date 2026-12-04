@@ -120,10 +120,9 @@ export default function CbfFloPage() {
             never stalls.
           </p>
           <BeforeAfter
-            fit="contain"
             labels={["Zillow found it", "No Zillow data"]}
-            before={{ src: img("Property data 1.png"), alt: "Estimate form filled from Zillow with photos, estimated value, year built and room counts" }}
-            after={{ src: img("Property data 2.png"), alt: "The same estimate form with empty property fields and a map, ready for manual entry" }}
+            before={{ src: img("Property data 1.png"), alt: "Estimate form filled from Zillow: Zestimate, year built, property type and a photo of the house, next to estimated pricing" }}
+            after={{ src: img("Property data 2.png"), alt: "The same estimate form with no Zillow data: the address, empty room counts, a floor type picker and a map, ready for manual entry" }}
             caption="One form, whether Zillow finds the property or not."
           />
         </Section>

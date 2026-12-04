@@ -90,7 +90,7 @@ export function FigureTabs({
       </div>
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${index}`}>
         <div
-          className="ar-fig-media ar-compare-stack"
+          className="ar-fig-media ar-tabs-stack"
           data-plain={plain || undefined}
           style={{ aspectRatio: `${width} / ${height}` }}
         >

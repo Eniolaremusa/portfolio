@@ -26,6 +26,7 @@
 }
 .ar-back {
   display: inline-flex;
+  align-items: center;
   gap: 6px;
   color: var(--rd-ink-3);
   transition: color 160ms ease;
@@ -247,6 +248,31 @@
   transform: scale(0.97);
 }
 
+/* Tabbed figure: every image shares one grid cell; only the selected one shows. */
+.ar-fig-media.ar-tabs-stack {
+  display: grid;
+  aspect-ratio: auto !important;
+}
+.ar-tabs-stack img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transform: scale(0.99);
+  transition:
+    opacity 260ms ease-out,
+    transform 320ms var(--rd-ease);
+}
+.ar-tabs-stack img[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-tabs-stack img {
+    transition: none;
+  }
+}
+
 /* ---------- Margin notes ---------- */
 
 /* A short note set apart from the text by an indent and a hairline. */
@@ -314,6 +340,15 @@
 .ar-next-title span {
   display: inline-block;
   transition: transform 240ms var(--rd-ease);
+}
+.ar-next-title svg {
+  width: 0.62em;
+  height: 0.62em;
+  margin-left: 0.15em;
+}
+.ar-back svg {
+  width: 13px;
+  height: 13px;
 }
 .ar-next-summary {
   font-size: 15px;

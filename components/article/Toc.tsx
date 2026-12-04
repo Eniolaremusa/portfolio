@@ -2,6 +2,7 @@
 
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import { BoldArrow } from "@/components/redesign/Icons";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export interface TocItem {
@@ -140,7 +141,7 @@ export function Toc({ items, back }: { items: TocItem[]; back: { href: string; l
     <>
       <nav className="ar-toc" aria-label="Contents">
         <Link href={back.href} className="ar-back">
-          <span aria-hidden>←</span> {back.label}
+          <BoldArrow dir="left" /> {back.label}
         </Link>
         <div className="ar-toc-track">
           <motion.span className="ar-toc-bar" style={{ y, height: h }} aria-hidden />
