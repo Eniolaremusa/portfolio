@@ -808,7 +808,8 @@ html:has(.rd) {
   font-size: clamp(18px, 0.4vw + 16px, 20px);
   line-height: 1.25;
 }
-.rd-footer-chips {
+/* Beats the chips' own top margin (set again for small screens), so the gap is the footer's alone. */
+.rd-footer .rd-footer-chips {
   margin-top: 0;
 }
 
@@ -904,12 +905,16 @@ html:has(.rd) {
   .rd-profile-inner {
     padding: 40px 28px;
   }
-  /* Tablets: a landscape card sized to its content, not stretched to the screen's height,
-     pinned in the middle of the screen. */
+  /* Phones and tablets: the stack sits in the page, not pinned (WorkStack's flow mode), with a
+     landscape card sized to its content. Pinned on a tall screen, it always left a blank above or below. */
+  .rd-stack-section {
+    height: auto !important;
+  }
   .rd-stack-sticky {
-    top: max(0px, calc((100svh - var(--rd-stage-h, 100svh)) / 2));
+    position: relative;
+    top: auto;
     height: auto;
-    padding-bottom: 32px;
+    padding-bottom: 8px;
   }
   .rd-stack-viewport {
     flex: none;
@@ -922,12 +927,12 @@ html:has(.rd) {
   .rd-stack-sticky {
     height: auto;
     padding-top: 24px;
-    padding-bottom: 32px;
+    padding-bottom: 0;
   }
   .rd-stack-viewport {
     flex: none;
     height: min(400px, 56svh);
-    padding-bottom: 36px;
+    padding-bottom: 24px;
   }
   .rd-section-head {
     margin-bottom: 16px;
@@ -948,8 +953,10 @@ html:has(.rd) {
   }
   .rd-footer {
     flex-direction: column;
+    justify-content: flex-start;
     align-items: flex-start;
-    padding-top: 32px;
+    gap: 14px;
+    padding-top: 16px;
     padding-bottom: 104px;
   }
   .rd-footer-chips {
