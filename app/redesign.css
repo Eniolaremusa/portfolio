@@ -265,6 +265,16 @@ html:has(.rd) {
   position: relative;
   z-index: 1;
 }
+/* A hairline border, drawn above the glow so the glow never washes it out. */
+.rd-profile-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid #262524;
+  border-radius: inherit;
+  pointer-events: none;
+}
 .rd-avatar {
   position: relative;
   flex: none;
