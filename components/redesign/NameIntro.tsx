@@ -49,7 +49,7 @@ const DEV = process.env.NODE_ENV === "development";
 /** Phones: too small to trace comfortably, so the name fills in on its own right after the guide appears. */
 const AUTO_ONLY = "(max-width: 760px)";
 /** On phones, how long the dotted guide shows before the ink fills it. */
-const AUTO_ONLY_DELAY = 220;
+const AUTO_ONLY_DELAY = 150;
 
 type Phase = "off" | "trace" | "auto" | "done" | "leaving";
 type Pt = { x: number; y: number };
