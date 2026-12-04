@@ -29,16 +29,16 @@ const FONTS = { brush, elegant, round } as const;
 const NAME = "Eniola";
 const FONT_SIZE = 200;
 /** Total time before the page opens, if nobody traces. */
-const DURATION = 2600;
+const DURATION = 1500;
 /** At this share of DURATION the name finishes itself. */
 const AUTO_AT = 0.8;
 /** If someone is mid-stroke at that moment, let them carry on, up to this long in total. */
-const HARD_CAP = 4500;
-const AUTO_MS = 480;
+const HARD_CAP = 3200;
+const AUTO_MS = 380;
 /** Pause on the finished name before the page opens, so it reads. */
-const REST_MS = 200;
+const REST_MS = 120;
 /** The exit: one slide up, strong ease in-out, since the whole sheet moves across the screen. */
-const SLIDE = { duration: 0.55, ease: [0.77, 0, 0.175, 1] } as const;
+const SLIDE = { duration: 0.45, ease: [0.77, 0, 0.175, 1] } as const;
 /** Painted share of the letters that counts as done. */
 const DONE_AT = 0.86;
 /** Room around the ink, in drawing units. */
@@ -322,7 +322,7 @@ export function NameIntro() {
   useEffect(() => {
     if (phase !== "auto" || !box) return;
     const g = finishRef.current!;
-    const ms = (covered.current >= DONE_AT ? 380 : AUTO_MS) / 1000;
+    const ms = (covered.current >= DONE_AT ? 300 : AUTO_MS) / 1000;
     let ctl: AnimationPlaybackControls;
 
     if (v.finish === "letters") {
