@@ -179,7 +179,7 @@
   position: fixed;
   inset: 0;
   z-index: 200;
-  background-color: var(--color-light-bg);
+  background-color: #070707;
 }
 
 html.page-intro-active #page-intro-splash {

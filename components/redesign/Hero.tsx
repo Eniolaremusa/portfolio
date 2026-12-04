@@ -5,6 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { ArtifactOverlay } from "@/components/redesign/ArtifactOverlay";
 import { PeekGroup } from "@/components/redesign/Peek";
+import { ProfileGlow } from "@/components/redesign/ProfileGlow";
 import { ContactChips } from "@/components/redesign/ProfileLinks";
 import {
   artifacts,
@@ -135,7 +136,7 @@ export function Hero() {
     <section id="intro" className="rd-wrap rd-hero" aria-label="Introduction">
       <div className="rd-grid">
         <div className="rd-profile">
-          <div className="rd-profile-inner">
+          <ProfileGlow className="rd-profile-inner">
             <div className="rd-profile-group">
               <div className="rd-avatar">
                 <Image
@@ -170,7 +171,7 @@ export function Hero() {
               </p>
               <ContactChips />
             </div>
-          </div>
+          </ProfileGlow>
         </div>
         {/* Each video tile gets its own toggle, placed right after it so CSS can reveal it on that
             tile's hover. Every toggle drives the one shared playback state. */}

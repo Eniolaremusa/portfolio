@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Crimson_Pro, Geist, Geist_Mono, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { heroContent } from "@/data/home";
+import { getPageIntroBlockingScript } from "@/lib/pageIntro";
 import "./globals.css";
 import "./vaul-drawer.css";
 
@@ -84,7 +85,13 @@ export default function RootLayout({
       className={`${crimsonPro.variable} ${inter.variable} ${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Decides before first paint whether the name intro runs, so the page never flashes first.
+            Once per session in production; every load in development, for testing. */}
+        <script dangerouslySetInnerHTML={{ __html: getPageIntroBlockingScript({ everyLoad: process.env.NODE_ENV === "development" }) }} />
+      </head>
       <body className="font-geist antialiased">
+        <div id="page-intro-splash" aria-hidden />
         <div className="page-main mx-auto w-full max-w-viewport">{children}</div>
         <Analytics />
       </body>

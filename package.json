@@ -15,12 +15,15 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "dialkit": "^2.2.1",
     "framer-motion": "^12.23.12",
     "geist": "^1.4.2",
+    "motion": "^14.14.0",
     "next": "^15.5.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "vaul": "^1.1.2"
+    "vaul": "^1.1.2",
+    "voice-glow": "^0.5.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
