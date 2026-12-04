@@ -8,8 +8,9 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { PAGE_INTRO_HTML_CLASS, PAGE_INTRO_SESSION_KEY, clearPageIntroClass } from "@/lib/pageIntro";
 
 const brush = Yellowtail({ weight: "400", subsets: ["latin"], display: "block" });
-const elegant = Great_Vibes({ weight: "400", subsets: ["latin"], display: "block" });
-const round = Dancing_Script({ weight: "700", subsets: ["latin"], display: "block" });
+// Only the chosen lettering is preloaded; the alternatives load only if picked in the panel.
+const elegant = Great_Vibes({ weight: "400", subsets: ["latin"], display: "block", preload: false });
+const round = Dancing_Script({ weight: "700", subsets: ["latin"], display: "block", preload: false });
 const FONTS = { brush, elegant, round } as const;
 
 /*
@@ -17,7 +18,7 @@ const FONTS = { brush, elegant, round } as const;
  * whatever it passes over fills in with ink. Nobody has to: at 80% of the intro the rest finishes itself.
  * Then the sheet slides up and away to show the page.
  *
- * One thing at a time: a shimmer invites while it waits, the ink is the only thing that moves while tracing,
+ * One thing at a time: the dotted name waits, the ink is the only thing that moves while tracing,
  * the finish is a quiet wipe, and the exit is one slide.
  *
  * While we choose a look, a DialKit panel (development only) switches between three versions and every part
@@ -27,16 +28,16 @@ const FONTS = { brush, elegant, round } as const;
 const NAME = "Eniola";
 const FONT_SIZE = 200;
 /** Total time before the page opens, if nobody traces. */
-const DURATION = 4200;
+const DURATION = 2600;
 /** At this share of DURATION the name finishes itself. */
 const AUTO_AT = 0.8;
 /** If someone is mid-stroke at that moment, let them carry on, up to this long in total. */
-const HARD_CAP = 6800;
-const AUTO_MS = 700;
+const HARD_CAP = 4500;
+const AUTO_MS = 480;
 /** Pause on the finished name before the page opens, so it reads. */
-const REST_MS = 360;
+const REST_MS = 200;
 /** The exit: one slide up, strong ease in-out, since the whole sheet moves across the screen. */
-const SLIDE = { duration: 0.7, ease: [0.77, 0, 0.175, 1] } as const;
+const SLIDE = { duration: 0.55, ease: [0.77, 0, 0.175, 1] } as const;
 /** Painted share of the letters that counts as done. */
 const DONE_AT = 0.86;
 /** Room around the ink, in drawing units. */
@@ -88,13 +89,6 @@ const CONFIG = {
     ink: "#ffffff",
     guide: "#262423",
     background: "#070707",
-  },
-  /** Shimmer text (transitions.dev): a highlight band sweeps the guide until someone starts tracing. */
-  shimmer: {
-    _collapsed: false,
-    on: true,
-    highlight: "#ededed",
-    duration: [2000, 600, 5000, 100] as [number, number, number, number],
   },
 };
 
@@ -488,8 +482,8 @@ export function NameIntro() {
   const weight = v.lettering === "round" ? 700 : 400;
   const outline = v.guide === "dotted" || v.guide === "dashed";
   const d = DOT * unit;
-  /** The guide in a given colour: the visible guide, and the shimmer's highlight copy of it. */
-  const guide = (tone: "guide" | "hi", props: Record<string, unknown>, ref?: Ref<SVGTextElement>) =>
+  /** The guide, drawn in the guide colour. */
+  const guide = (tone: "guide", props: Record<string, unknown>, ref?: Ref<SVGTextElement>) =>
     outline
       ? text(
           {
@@ -535,7 +529,7 @@ export function NameIntro() {
         data-touched={touched || undefined}
         data-tool={v.tool.kind}
         style={{
-          ...({ "--ni-ink": v.colour.ink, "--ni-guide": v.colour.guide, "--ni-bg": v.colour.background, "--ni-hi": v.shimmer.highlight } as CSSProperties),
+          ...({ "--ni-ink": v.colour.ink, "--ni-guide": v.colour.guide, "--ni-bg": v.colour.background } as CSSProperties),
         }}
         onPointerMove={(e) => {
           const p = { x: e.clientX, y: e.clientY };
@@ -565,7 +559,7 @@ export function NameIntro() {
         <div className="rd-intro-stage">
           <svg ref={svgRef} className="rd-intro-name" viewBox={vb} data-ready={ready || undefined} aria-hidden>
             <defs>
-              {(["guide", "hi"] as const).map((tone) => (
+              {(["guide"] as const).map((tone) => (
                 <g key={tone}>
                   <pattern id={`rd-intro-grid-${tone}`} width={d} height={d} patternUnits="userSpaceOnUse">
                     <circle cx={d / 2} cy={d / 2} r={0.95 * unit} style={{ fill: `var(--ni-${tone})` }} />
@@ -577,35 +571,6 @@ export function NameIntro() {
                   </pattern>
                 </g>
               ))}
-              {/* Shimmer band, after transitions.dev's Shimmer text: a gradient four times the name's width,
-                  clear except for a soft highlight at its middle, slid across once per duration, linear. */}
-              {box ? (
-                <>
-                  <linearGradient
-                    id="rd-intro-band-fill"
-                    gradientUnits="userSpaceOnUse"
-                    x1={box.x - box.w * 1.4}
-                    x2={box.x - box.w * 0.6}
-                    y1="0"
-                    y2="0"
-                  >
-                    <stop offset="0" stopColor="#000" />
-                    <stop offset="0.5" stopColor="#fff" />
-                    <stop offset="1" stopColor="#000" />
-                    <animateTransform
-                      attributeName="gradientTransform"
-                      type="translate"
-                      from="0 0"
-                      to={`${box.w * 3} 0`}
-                      dur={`${v.shimmer.duration}ms`}
-                      repeatCount="indefinite"
-                    />
-                  </linearGradient>
-                  <mask id="rd-intro-band" maskUnits="userSpaceOnUse" x={box.x} y={box.y} width={box.w} height={box.h}>
-                    <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="url(#rd-intro-band-fill)" />
-                  </mask>
-                </>
-              ) : null}
               <linearGradient id="rd-intro-wipe" x1="0" x2="1">
                 <stop offset="0" stopColor="#fff" />
                 <stop offset="0.82" stopColor="#fff" />
@@ -635,23 +600,14 @@ export function NameIntro() {
               </mask>
             </defs>
 
-            {/* The guide, and its shimmer while we wait for someone to pick up the tool. */}
+            {/* The guide. */}
             {guide("guide", { className: "rd-intro-guide" }, textRef)}
-            {box && v.shimmer.on ? (
-              <g className="rd-intro-shimmer" mask="url(#rd-intro-band)">
-                {guide("hi", {})}
-              </g>
-            ) : null}
             {/* The ink: the same letters, shown only where the mask has been painted. */}
             <g filter={v.glow ? "url(#rd-intro-glow)" : undefined}>
               {text({ className: "rd-intro-ink", mask: "url(#rd-intro-paint)" })}
             </g>
           </svg>
 
-          <p className="rd-intro-hint" aria-hidden>
-            <span className="rd-intro-hint-fine">Trace my name</span>
-            <span className="rd-intro-hint-touch">Trace my name with your finger</span>
-          </p>
         </div>
 
         <div ref={toolRef} className="rd-intro-tool" aria-hidden>

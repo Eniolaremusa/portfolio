@@ -546,8 +546,8 @@ html:has(.rd) {
   position: relative;
   --rd-step: 42svh;
 }
-/* Pinned while the cards change. One screen tall on desktop; on smaller screens just the card,
-   held in the middle of the screen (see the responsive rules). */
+/* Pinned while the cards change, one screen tall, on desktop; on phones and tablets it sits in the
+   page (see the responsive rules). The bottom padding keeps the card clear of the dock (62px up). */
 .rd-stack-sticky {
   position: sticky;
   top: 0;
@@ -555,14 +555,21 @@ html:has(.rd) {
   display: flex;
   flex-direction: column;
   padding-top: 40px;
-  padding-bottom: 92px;
+  padding-bottom: 80px;
 }
 .rd-stack-viewport {
   position: relative;
   flex: 1;
   min-height: 0;
   overflow: clip;
-  padding-bottom: 44px;
+  padding-bottom: 32px;
+}
+/* The stack's frame already leaves room under the last card, so the footer adds none of its own on
+   desktop. (Pulling it up further would show its top beside the dock while the last card is pinned.) */
+@media (min-width: 1024px) {
+  .rd:has(.rd-stack-section) .rd-footer {
+    padding-top: 0;
+  }
 }
 .rd-stack {
   position: relative;
@@ -923,6 +930,10 @@ html:has(.rd) {
 }
 
 @media (max-width: 760px) {
+  /* Phones: the profile card already carries the contact links, so the footer drops its copy. */
+  .rd-footer .rd-footer-chips {
+    display: none;
+  }
   /* Work stack: a short stack, only as tall as it needs to be. */
   .rd-stack-sticky {
     height: auto;
@@ -952,19 +963,22 @@ html:has(.rd) {
     width: 94%;
   }
   .rd-footer {
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 14px;
     padding-top: 16px;
     padding-bottom: 104px;
-  }
-  .rd-footer-chips {
-    justify-content: flex-start;
   }
 }
 
 @media (max-width: 560px) {
+  /* Phones only: name above the chips. Tablets keep them on one line. */
+  .rd-footer {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .rd-footer-chips {
+    justify-content: flex-start;
+  }
   .rd {
     font-size: 14.5px;
   }
@@ -1316,7 +1330,7 @@ a.rd-ov-title:focus-visible .rd-ov-arrow {
 }
 .rd-intro-guide {
   opacity: 0;
-  transition: opacity 500ms var(--rd-ease);
+  transition: opacity 250ms var(--rd-ease);
 }
 .rd-intro-name[data-ready] .rd-intro-guide {
   opacity: 1;
@@ -1330,48 +1344,6 @@ a.rd-ov-title:focus-visible .rd-ov-arrow {
 .rd-intro-ink {
   fill: var(--ni-ink, var(--rd-ink));
 }
-/* The shimmer runs only while waiting: it fades out once the tool moves, and for good after the trace. */
-.rd-intro-shimmer {
-  opacity: 0;
-  transition: opacity 400ms var(--rd-ease);
-}
-.rd-intro[data-phase="trace"]:not([data-touched]) .rd-intro-name[data-ready] .rd-intro-shimmer {
-  opacity: 1;
-  transition-delay: 300ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  .rd-intro-shimmer {
-    display: none;
-  }
-}
-.rd-intro-hint {
-  margin: 0;
-  font-size: 13px;
-  letter-spacing: 0.01em;
-  color: var(--ni-guide, var(--rd-ink-3));
-  opacity: 0;
-  transition: opacity 400ms var(--rd-ease) 300ms;
-}
-.rd-intro-name[data-ready] + .rd-intro-hint {
-  opacity: 0.9;
-}
-.rd-intro:not([data-phase="trace"]) .rd-intro-hint {
-  opacity: 0;
-  transition-delay: 0ms;
-  transition-duration: 200ms;
-}
-.rd-intro-hint-touch {
-  display: none;
-}
-@media (hover: none) {
-  .rd-intro-hint-fine {
-    display: none;
-  }
-  .rd-intro-hint-touch {
-    display: inline;
-  }
-}
-
 /* The tool is the cursor. Its tip sits on the pointer (the element's origin), and it rotates about it. */
 .rd-intro-tool {
   position: fixed;
@@ -1386,7 +1358,7 @@ a.rd-ov-title:focus-visible .rd-ov-arrow {
 .rd-intro:has(.rd-intro-name[data-ready]) .rd-intro-tool {
   opacity: 1;
 }
-/* Before anyone moves it rests at the start of the name. The shimmer does the inviting. */
+/* Before anyone moves it rests at the start of the name. */
 .rd-intro-dot {
   display: block;
   width: 18px;

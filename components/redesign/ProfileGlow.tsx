@@ -3,7 +3,13 @@
 import { useDialKitController } from "dialkit";
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { LOBE_SPAN, VoiceBeam, type VoiceBeamColorVariant } from "voice-glow";
+import dynamic from "next/dynamic";
+import type { VoiceBeamColorVariant } from "voice-glow";
+
+/** voice-glow loads after the page is up, off the first load's critical path; the glow is hover only. */
+const VoiceBeam = dynamic(() => import("voice-glow").then((m) => m.VoiceBeam), { ssr: false });
+/** voice-glow's LOBE_SPAN: the beam's resting width in px at scale 1. Copied so the module can load later. */
+const LOBE_SPAN = 252;
 
 /** VoiceBeam widens by (0.85 + spread × level) of its resting width; this is the spread's floor. */
 const BASE_WIDTH = 0.85;

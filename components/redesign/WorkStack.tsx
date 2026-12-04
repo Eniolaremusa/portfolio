@@ -60,6 +60,8 @@ const flickSpring = { stiffness: 260, damping: 19, mass: 0.6 };
  * - At either end of the stack a new outward gesture is released to the page.
  */
 const GAP_MS = 140;
+/** Up to this width the stack sits in the page instead of being pinned (see the matching CSS). */
+const FLOW_QUERY = "(max-width: 1023px)";
 const THRESHOLD = 46;
 /** A sudden rise like this, while the previous gesture's inertia is decaying, is a fresh push. */
 const FRESH_PUSH = 2.2;
@@ -226,18 +228,36 @@ export function WorkStack() {
     return () => ro.disconnect();
   }, [height]);
 
-  // The pinned frame's height. On large screens it is the screen; on phones and tablets it is just
-  // the card, so the section is only as tall as the card plus the scroll for each step, and
-  // nothing is left blank after the last card.
+  // The pinned frame's height: the screen on large screens.
   const stageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const stage = stageRef.current;
     const section = sectionRef.current;
     if (!stage || !section) return;
     const ro = new ResizeObserver(() => section.style.setProperty("--rd-stage-h", `${stage.offsetHeight}px`));
-    ro.observe(stage);
+    ro.observe(stage, { box: "border-box" });
     return () => ro.disconnect();
   }, []);
+
+  // Phones and tablets: the stack is not pinned. It sits in the page like any section, so nothing
+  // is left blank above or below it while the cards change (pinned on a tall screen, there always was).
+  // A gesture that starts on the stack while its card is fully on screen changes cards; any other
+  // gesture scrolls the page. The page is never scrolled for the stack.
+  const flowRef = useRef(false);
+  useEffect(() => {
+    const mq = window.matchMedia(FLOW_QUERY);
+    const update = () => (flowRef.current = mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const flow = () => flowRef.current;
+  /** The card is fully on screen (with a little give), so a gesture on it can be read as a swipe. */
+  function cardInView() {
+    const r = stackRef.current?.getBoundingClientRect();
+    return !!r && r.top >= -24 && r.bottom <= window.innerHeight + 24;
+  }
+  const onStack = (target: EventTarget | null) => !!target && !!sectionRef.current?.contains(target as Node);
 
   /** Page scroll positions where the stack is pinned: one per card. */
   function range() {
@@ -271,12 +291,21 @@ export function WorkStack() {
   }
   /** Keep the page scroll on the current card, so the pinned view never moves. */
   function syncScroll(smooth = false) {
+    if (flow()) return;
     const { start, step } = range();
     const top = start + index.current * step;
     if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: smooth && !reduce ? "smooth" : "instant" });
   }
 
   function goTo(i: number) {
+    if (flow()) {
+      commit(i, 0);
+      if (!cardInView()) {
+        const top = (stageRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 16;
+        window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
+      }
+      return;
+    }
     const { start, end } = range();
     const inside = window.scrollY >= start - 2 && window.scrollY <= end + 2;
     commit(i, 0);
@@ -284,7 +313,8 @@ export function WorkStack() {
   }
 
   useEffect(() => {
-    const g = { acc: 0, last: 0, lastAbs: 0, dir: 0, consumed: false };
+    // stack: in flow mode, whether this gesture belongs to the stack (decided when it starts).
+    const g = { acc: 0, last: 0, lastAbs: 0, dir: 0, consumed: false, stack: false };
     let endTimer: ReturnType<typeof setTimeout> | undefined;
 
     const onWheel = (e: WheelEvent) => {
@@ -300,14 +330,16 @@ export function WorkStack() {
       if (pause || dir !== g.dir || freshPush) {
         g.acc = 0;
         g.consumed = !settled(); // a gesture that starts mid-transition is spent
+        g.stack = flow() && onStack(e.target) && cardInView();
       }
       g.last = now;
       g.lastAbs = abs;
       g.dir = dir;
 
+      if (flow() && !g.stack) return; // in the page, not on the stack: just scroll
       const { start, end } = range();
       const y = window.scrollY;
-      const inside = y >= start - 1 && y <= end + 1;
+      const inside = flow() || (y >= start - 1 && y <= end + 1);
 
       if (!inside) {
         // Arriving: catch the stack on its first (or last) card and absorb the rest of the gesture.
@@ -354,12 +386,13 @@ export function WorkStack() {
 
     // Touch: one swipe is one gesture, decided when the finger lifts.
     // live: the stack was at rest when the swipe began. A swipe that starts mid-transition is spent.
-    const t = { x: 0, y: 0, mode: "" as "" | "stack" | "page" | "x", from: 0, live: false };
+    // on: the swipe started on the stack (used in flow mode).
+    const t = { x: 0, y: 0, mode: "" as "" | "stack" | "page" | "x", from: 0, live: false, on: false };
     // Recent finger positions: release speed comes from the last moment, not the whole swipe.
     let samples: { y: number; at: number }[] = [];
     const onTouchStart = (e: TouchEvent) => {
       const p = e.touches[0];
-      Object.assign(t, { x: p.clientX, y: p.clientY, mode: "", from: index.current });
+      Object.assign(t, { x: p.clientX, y: p.clientY, mode: "", from: index.current, on: onStack(e.target) });
       samples = [{ y: p.clientY, at: performance.now() }];
     };
     const onTouchMove = (e: TouchEvent) => {
@@ -377,7 +410,7 @@ export function WorkStack() {
           return;
         }
         const { start, end } = range();
-        const inside = window.scrollY >= start - 1 && window.scrollY <= end + 1;
+        const inside = flow() ? t.on && cardInView() : window.scrollY >= start - 1 && window.scrollY <= end + 1;
         const dir = Math.sign(dy);
         const atEdge = (dir > 0 && t.from === N - 1) || (dir < 0 && t.from === 0);
         t.live = settled();
@@ -413,6 +446,7 @@ export function WorkStack() {
 
     // Anything else that scrolls the page (scrollbar, keys, the dock) picks the nearest card.
     const onScroll = () => {
+      if (flow()) return;
       const { start, step } = range();
       const nearest = clamp(Math.round((window.scrollY - start) / step), 0, N - 1);
       if (nearest !== index.current) commit(nearest);
@@ -420,6 +454,7 @@ export function WorkStack() {
     // After a native scroll stops inside the stack, line the page up with the card. The view is
     // pinned there, so this is invisible.
     const onScrollEnd = () => {
+      if (flow()) return;
       const { start, end } = range();
       if (window.scrollY > start + 1 && window.scrollY < end - 1) syncScroll();
     };
