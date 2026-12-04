@@ -24,6 +24,11 @@ function targetTop(key: Section) {
   const el = document.getElementById(key);
   if (!el) return 0;
   const top = el.getBoundingClientRect().top + window.scrollY;
+  if (key === "work") {
+    // The stack pins below the top of the screen on tall screens: stop where it pins, on its first card.
+    const stage = el.querySelector(".rd-stack-sticky");
+    return Math.max(0, top - (stage ? parseFloat(getComputedStyle(stage).top) || 0 : 0));
+  }
   return key === "writing" ? Math.max(0, top - 24) : top;
 }
 
@@ -105,6 +110,16 @@ export function Dock() {
   const width = useMotionValue(0);
   const opacity = useMotionValue(0);
   const placed = useRef(false);
+  // On desktop the bar sits at the top and the toast hangs below it, so it drops in rather than rises.
+  const [atTop, setAtTop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setAtTop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const dir = atTop ? -1 : 1;
 
   useLayoutEffect(() => {
     const el = active ? refs.current[active] : null;
@@ -197,9 +212,9 @@ export function Dock() {
         {toast ? (
           <motion.div
             className="rd-toast"
-            initial={{ opacity: 0, y: 6, scale: 0.96 }}
+            initial={{ opacity: 0, y: 6 * dir, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: EASE } }}
-            exit={{ opacity: 0, y: 4, scale: 0.98, transition: { duration: 0.15, ease: "easeOut" } }}
+            exit={{ opacity: 0, y: 4 * dir, scale: 0.98, transition: { duration: 0.15, ease: "easeOut" } }}
           >
             <CheckIcon />
             Email copied

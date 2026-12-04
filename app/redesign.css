@@ -8,6 +8,13 @@ html:has(.rd) {
   background: #070707;
   color-scheme: dark;
 }
+/* Past 1920px the site's page wrapper stops growing; the dark page fills the screen to its edges. */
+body:has(.rd) {
+  background: #070707;
+}
+.page-main:has(.rd) {
+  max-width: none;
+}
 
 .rd {
   --rd-bg: #070707; /* dark */
@@ -176,6 +183,12 @@ html:has(.rd) {
 
 .rd-hero {
   padding-top: clamp(16px, 3vw, 32px);
+}
+/* Desktop: clear the nav, which sits at the top there. */
+@media (min-width: 1024px) {
+  .rd-hero {
+    padding-top: 88px;
+  }
 }
 .rd-grid {
   display: grid;
@@ -556,20 +569,23 @@ html:has(.rd) {
   position: relative;
   --rd-step: 42svh;
 }
-/* Pinned while the cards change, one screen tall, on desktop; on phones and tablets it sits in the
-   page (see the responsive rules). The bottom padding keeps the card clear of the dock (62px up). */
+/* Pinned while the cards change, on desktop; on phones and tablets it sits in the page (see the responsive
+   rules). Only as tall as its content: the top padding clears the nav (62px down) and the card is at most
+   640px tall. On a screen taller than that it pins in the middle, so it never leaves a blank band above
+   (WorkStack reads this top). On a short screen the card shrinks to fit. */
 .rd-stack-sticky {
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: max(0px, calc((100svh - var(--rd-stage-h, 100svh)) / 2));
+  max-height: 100svh;
   display: flex;
   flex-direction: column;
-  padding-top: 40px;
-  padding-bottom: 80px;
+  padding-top: 88px;
+  padding-bottom: 40px;
 }
 .rd-stack-viewport {
   position: relative;
-  flex: 1;
+  flex: 0 1 auto;
+  height: 640px;
   min-height: 0;
   overflow: clip;
   padding-bottom: 32px;
@@ -931,6 +947,8 @@ html:has(.rd) {
     position: relative;
     top: auto;
     height: auto;
+    max-height: none;
+    padding-top: 40px;
     padding-bottom: 8px;
   }
   .rd-stack-viewport {
@@ -1061,7 +1079,7 @@ html:has(.rd) {
   padding: 0 11px;
 }
 
-/* ---------- Toast (above the dock) ---------- */
+/* ---------- Toast (above the dock; below it on desktop) ---------- */
 .rd-toast {
   position: absolute;
   left: 50%;
@@ -1082,6 +1100,21 @@ html:has(.rd) {
 .rd-toast svg {
   width: 14px;
   height: 14px;
+}
+
+/* Desktop: the nav sits at the top of the screen, and the toast drops in below it. */
+@media (min-width: 1024px) {
+  .rd-dock {
+    top: 20px;
+    bottom: auto;
+  }
+  .rd-toast {
+    top: calc(100% + 8px);
+    bottom: auto;
+  }
+  .rd:not([data-dock="off"]) .rd-page {
+    padding-top: 96px;
+  }
 }
 button.rd-dock-item {
   cursor: pointer;
