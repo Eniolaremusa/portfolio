@@ -28,7 +28,9 @@ function targetTop(key: Section) {
 }
 
 /**
- * Homepage scroll spy: the section covering the middle of the viewport is active.
+ * Homepage scroll spy: the last section whose top has passed the middle of the viewport is active. Past the
+ * last section (the footer) it stays on that section, rather than falling back to the first, which made the
+ * pill jump to Hero and back at the end of the page.
  * Writing is short, so it also wins once the page can scroll no further.
  * While a dock-initiated scroll is running, the spy holds the clicked item so the
  * pill doesn't glide through every section on the way.
@@ -45,7 +47,7 @@ function useSectionInView(enabled: boolean) {
     let current: Section = "intro";
     for (const key of ["intro", "work", "writing"] as const) {
       const r = document.getElementById(key)?.getBoundingClientRect();
-      if (r && r.top <= mid && r.bottom > mid) current = key;
+      if (r && r.top <= mid) current = key;
     }
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
     const writingTop = document.getElementById("writing")?.getBoundingClientRect().top ?? Infinity;
@@ -92,10 +94,13 @@ export function Dock() {
   const onHome = pathname === "/";
   const reduce = useReducedMotion();
   const { active: inView, hold } = useSectionInView(onHome);
-  const active: Section | null = onHome ? inView : pathname.startsWith("/writing") ? "writing" : null;
+  // Contact: copy the email, then confirm. While the toast shows, Contact is the active item.
+  const [toast, setToast] = useState(false);
+  const section: Section | null = onHome ? inView : pathname.startsWith("/writing") ? "writing" : null;
+  const active: Section | "contact" | null = toast ? "contact" : section;
 
   // One pill for the whole bar. Only x and width change, so it can only travel sideways.
-  const refs = useRef<Partial<Record<Section, HTMLElement | null>>>({});
+  const refs = useRef<Partial<Record<Section | "contact", HTMLElement | null>>>({});
   const x = useMotionValue(0);
   const width = useMotionValue(0);
   const opacity = useMotionValue(0);
@@ -124,11 +129,11 @@ export function Dock() {
       return;
     }
     hold(key);
+    setToast(false);
     window.scrollTo({ top: targetTop(key), behavior: reduce ? "auto" : "smooth" });
   }
 
-  // Contact: copy the email, then confirm. Repeat clicks extend the toast rather than replay it.
-  const [toast, setToast] = useState(false);
+  // Repeat clicks extend the toast rather than replay it.
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copying = useRef(false);
   useEffect(() => () => {
@@ -175,7 +180,16 @@ export function Dock() {
           </a>
         );
       })}
-      <button type="button" className="rd-dock-item" onClick={contact} aria-label={`Contact: copy ${site.email}`}>
+      <button
+        type="button"
+        ref={(el) => {
+          refs.current.contact = el;
+        }}
+        className="rd-dock-item"
+        data-active={active === "contact"}
+        onClick={contact}
+        aria-label={`Contact: copy ${site.email}`}
+      >
         Contact
       </button>
 
