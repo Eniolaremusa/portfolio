@@ -1,0 +1,1228 @@
+/*
+ * Redesign v2, round 4. Scoped under .rd so case study pages keep their styles.
+ * Dark. Three neutral surfaces: near-black, medium grey, light grey.
+ * No shadows. Hairline strokes for structure. Crimson Pro for headings, Inter for the rest.
+ */
+
+html:has(.rd) {
+  background: #070707;
+  color-scheme: dark;
+}
+
+.rd {
+  --rd-bg: #070707; /* dark */
+  --rd-mid: #0e0e0e; /* medium */
+  --rd-light: #121212; /* light */
+  --rd-pill: #e7e5e1;
+  --rd-ink: #e7e5e1;
+  --rd-ink-2: #a19e98;
+  --rd-ink-3: #6f6c67;
+  --rd-line: #1a1a1a;
+  --rd-line-2: #1a1a1a;
+  --rd-serif: var(--font-crimson-pro), "Crimson Pro", Georgia, serif;
+  --rd-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --rd-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --rd-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --rd-pad: clamp(16px, 3vw, 32px);
+  --rd-max: 1200px;
+
+  background: var(--rd-bg);
+  color: var(--rd-ink);
+  font-family: var(--rd-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+.rd ::selection {
+  background: var(--rd-pill);
+  color: var(--rd-bg);
+}
+.rd :focus-visible {
+  outline: 1.5px solid var(--rd-pill);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Type scale: 13 / 15 Inter; 20 / 24 / 32 Crimson */
+.rd-h1,
+.rd-h2,
+.rd-h3 {
+  font-family: var(--rd-serif);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--rd-ink);
+}
+.rd-h1 {
+  font-size: clamp(26px, 1.5vw + 20px, 32px);
+  line-height: 1.1;
+}
+.rd-h2 {
+  font-size: clamp(21px, 0.6vw + 18px, 24px);
+  line-height: 1.2;
+}
+.rd-h3 {
+  font-size: clamp(18px, 0.4vw + 16px, 20px);
+  line-height: 1.25;
+}
+.rd-small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rd-ink-3);
+}
+
+.rd-wrap {
+  width: 100%;
+  max-width: calc(var(--rd-max) + var(--rd-pad) * 2);
+  margin-inline: auto;
+  padding-inline: var(--rd-pad);
+}
+
+/* ---------- Text links and small controls ---------- */
+
+.rd-link {
+  color: var(--rd-ink-2);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+@media (hover: hover) {
+  .rd-link:hover {
+    color: var(--rd-ink);
+  }
+}
+/* White CTA: the light pill surface with dark text, used for "All posts". Same on web and mobile. */
+.rd-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--rd-pill);
+  color: var(--rd-bg);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 140ms var(--rd-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .rd-cta:hover {
+    background: #ffffff;
+  }
+}
+.rd-cta:active {
+  transform: scale(0.97);
+}
+.rd-cta:focus-visible {
+  outline: 2px solid var(--rd-pill);
+  outline-offset: 2px;
+}
+.rd-btn-swap {
+  display: inline-grid;
+  text-align: left;
+}
+.rd-btn-swap > span {
+  grid-area: 1 / 1;
+  transition:
+    transform 240ms var(--rd-ease),
+    opacity 180ms ease,
+    filter 180ms ease;
+}
+.rd-btn-swap > span[data-hidden="true"] {
+  opacity: 0;
+  transform: translateY(6px);
+  filter: blur(2px);
+}
+.rd-btn-swap > span[data-hidden="true"][data-dir="up"] {
+  transform: translateY(-6px);
+}
+
+.rd-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--rd-ink-2);
+  box-shadow: inset 0 0 0 1px var(--rd-line-2);
+  cursor: pointer;
+  transition:
+    transform 140ms var(--rd-ease),
+    color 160ms ease,
+    opacity 160ms ease;
+}
+.rd-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+@media (hover: hover) {
+  .rd-icon-btn:not(:disabled):hover {
+    color: var(--rd-ink);
+  }
+}
+.rd-icon-btn:not(:disabled):active {
+  transform: scale(0.94);
+}
+.rd-icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ---------- Hero grid ---------- */
+
+.rd-hero {
+  padding-top: clamp(16px, 3vw, 32px);
+}
+.rd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(260px, 1fr));
+  grid-template-areas:
+    "a p c"
+    "b p d";
+  gap: 1px;
+  height: clamp(560px, 72svh, 660px);
+  border: 1px solid var(--rd-line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--rd-line);
+}
+.rd-grid > * {
+  background: var(--rd-bg);
+}
+.rd-grid > .rd-cell {
+  background: var(--rd-light);
+}
+@media (max-width: 1023px) {
+  .rd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "p p"
+      "a c"
+      "b d";
+    height: auto;
+  }
+  .rd-cell {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.rd-profile {
+  grid-area: p;
+  padding: 16px;
+}
+.rd-profile-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 32px 28px;
+  border-radius: 10px;
+  background: var(--rd-mid);
+  text-align: center;
+}
+.rd-avatar {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 32px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--rd-light);
+}
+.rd-profile-name {
+  font-family: var(--rd-serif);
+  font-size: clamp(21px, 0.6vw + 18px, 24px);
+  line-height: 1.2;
+  font-weight: 400;
+}
+.rd-profile-role {
+  margin-top: 2px;
+  color: var(--rd-ink-3);
+  font-size: 14px;
+}
+.rd-profile-intro {
+  max-width: 34ch;
+  margin-top: 16px;
+  color: var(--rd-ink-2);
+  text-wrap: pretty;
+}
+.rd-profile-off {
+  margin-top: 10px;
+}
+.rd-peek {
+  position: relative;
+  color: var(--rd-ink);
+  cursor: default;
+  text-decoration: underline;
+  text-decoration-color: #3a3936;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.rd-peek[aria-expanded="true"] {
+  text-decoration-color: var(--rd-ink-2);
+}
+/* One shared card for the whole sentence; the anchor sits at the top centre of the hovered phrase. */
+.rd-peek-group {
+  position: relative;
+}
+.rd-peek-anchor {
+  position: absolute;
+  z-index: 10;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.rd-peek-card {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: 112px;
+  height: 140px;
+  margin-left: -56px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--rd-light);
+  border: 1px solid var(--rd-line);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.rd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.rd-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--rd-line);
+  font-size: 14px;
+  color: var(--rd-ink-2);
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 160ms var(--rd-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .rd-chip:hover {
+    color: var(--rd-ink);
+    background: var(--rd-light);
+    border-color: var(--rd-light);
+  }
+}
+.rd-chip:active {
+  transform: scale(0.97);
+}
+
+.rd-cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.rd-cell-media {
+  position: absolute;
+  inset: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--rd-light);
+  transition: transform 260ms var(--rd-ease);
+}
+.rd-cell:active .rd-cell-media {
+  transform: scale(0.985);
+}
+.rd-cell-media img,
+.rd-cell-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Caption panel. Out is quick and plain; in eases up with a short stagger. Always shown on touch. */
+.rd-cap {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--rd-bg);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 160ms ease-out,
+    transform 200ms var(--rd-ease-soft);
+  pointer-events: none;
+}
+.rd-cap > * {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 140ms ease-out,
+    transform 180ms var(--rd-ease-soft);
+}
+.rd-cap-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--rd-ink);
+}
+.rd-cap-title span {
+  color: var(--rd-ink-3);
+}
+.rd-cap-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--rd-ink-2);
+  text-wrap: pretty;
+}
+.rd-cell:focus-visible .rd-cap,
+.rd-art[data-reveal="true"] .rd-cap,
+.rd-cell:focus-visible .rd-cap > *,
+.rd-art[data-reveal="true"] .rd-cap > * {
+  opacity: 1;
+  transform: none;
+}
+.rd-cell:focus-visible .rd-cap,
+.rd-art[data-reveal="true"] .rd-cap {
+  transition:
+    opacity 260ms ease-out,
+    transform 340ms var(--rd-ease-soft);
+}
+.rd-cell:focus-visible .rd-cap > *,
+.rd-art[data-reveal="true"] .rd-cap > * {
+  transition:
+    opacity 260ms ease-out 60ms,
+    transform 340ms var(--rd-ease-soft) 60ms;
+}
+.rd-cell:focus-visible .rd-cap-text,
+.rd-art[data-reveal="true"] .rd-cap-text {
+  transition-delay: 100ms;
+}
+@media (hover: hover) {
+  .rd-cell:hover .rd-cap,
+  .rd-cell:hover .rd-cap > * {
+    opacity: 1;
+    transform: none;
+  }
+  .rd-cell:hover .rd-cap {
+    transition:
+      opacity 260ms ease-out,
+      transform 340ms var(--rd-ease-soft);
+  }
+  .rd-cell:hover .rd-cap > * {
+    transition:
+      opacity 260ms ease-out 60ms,
+      transform 340ms var(--rd-ease-soft) 60ms;
+  }
+  .rd-cell:hover .rd-cap-text {
+    transition-delay: 100ms;
+  }
+}
+@media (hover: none) {
+  .rd-cell .rd-cap,
+  .rd-cell .rd-cap > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 560px) {
+  .rd-profile {
+    padding: 22px;
+  }
+  .rd-cell-media {
+    inset: 10px;
+  }
+  .rd-cell .rd-cap-text {
+    display: none;
+  }
+}
+
+/* ---------- Sections ---------- */
+
+.rd-section {
+  padding-block: 40px;
+}
+.rd-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.rd-section-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rd-count {
+  font-size: 13px;
+  color: var(--rd-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Work stack ---------- */
+
+.rd-stack-section {
+  position: relative;
+  --rd-step: 42svh;
+}
+/* Pinned while the cards change. One screen tall on desktop; on smaller screens just the card,
+   held in the middle of the screen (see the responsive rules). */
+.rd-stack-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+  padding-bottom: 92px;
+}
+.rd-stack-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+  padding-bottom: 44px;
+}
+.rd-stack {
+  position: relative;
+  height: 100%;
+  /* Depth for the flick tilt. Far enough away that the screenshots never look distorted. */
+  perspective: 1800px;
+  perspective-origin: 50% 100%;
+}
+.rd-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--rd-mid);
+  box-shadow: inset 0 0 0 1px var(--rd-line);
+  color: inherit;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.rd-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--rd-bg);
+  pointer-events: none;
+}
+.rd-card-visual {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.rd-card-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px 18px;
+  box-shadow: inset 0 1px 0 var(--rd-line);
+}
+.rd-card-info .rd-h3 {
+  font-size: clamp(18px, 0.4vw + 16px, 20px);
+}
+
+.rd-media {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--rd-line-2);
+  transition: transform 600ms var(--rd-ease);
+}
+.rd-media img {
+  object-fit: cover;
+  object-position: top left;
+}
+.rd-card-visual[data-frame="screen"] .rd-media {
+  left: 8%;
+  top: 9%;
+  width: 92%;
+  height: 100%;
+  border-radius: 10px 0 0 0;
+}
+.rd-card-visual[data-frame="sheet"] .rd-media {
+  inset: 9% 10%;
+  border-radius: 10px;
+}
+.rd-card-visual[data-frame="sheet"] .rd-media img {
+  object-fit: contain;
+  object-position: center;
+}
+.rd-card-visual[data-frame="phones"] .rd-media {
+  top: 9%;
+  height: 76%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 20px;
+  box-shadow: 0 0 0 4px #1a1a1a;
+}
+.rd-card-visual[data-frame="phones"] .rd-media:nth-child(1) {
+  left: 50%;
+  translate: calc(-100% - 12px) 0;
+}
+.rd-card-visual[data-frame="phones"] .rd-media:nth-child(2) {
+  left: 50%;
+  top: 14%;
+  translate: 12px 0;
+}
+@media (hover: hover) {
+  .rd-card[data-active="true"]:hover .rd-media {
+    transform: translateY(-1.5%);
+  }
+}
+
+/* Cursor preview: a small editorial card. Category and position, then name, then one line. */
+.rd-preview {
+  position: fixed;
+  z-index: 70;
+  left: 0;
+  top: 0;
+  width: 272px;
+  padding: 14px 16px 16px;
+  border-radius: 12px;
+  background: var(--rd-light);
+  border: 1px solid var(--rd-line);
+  pointer-events: none;
+}
+.rd-preview-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--rd-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.rd-preview-title {
+  margin-top: 14px;
+  font-family: var(--rd-serif);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--rd-ink);
+}
+.rd-preview-text {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rd-ink-2);
+  text-wrap: pretty;
+}
+
+.rd-touch-only {
+  display: none;
+}
+@media (hover: none) {
+  .rd-touch-only {
+    display: block;
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- Artifact tile (playground page) ---------- */
+
+.rd-art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--rd-mid);
+  box-shadow: inset 0 0 0 1px var(--rd-line);
+  color: inherit;
+  transition: transform 260ms var(--rd-ease);
+}
+.rd-art:active {
+  transform: scale(0.985);
+}
+.rd-art-media {
+  position: absolute;
+  inset: 0;
+}
+.rd-art-media img,
+.rd-art-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rd-art-media video {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.rd-art-media video[data-ready="true"] {
+  opacity: 1;
+}
+.rd-wall {
+  columns: 3 260px;
+  column-gap: 16px;
+}
+.rd-wall > * {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+/* ---------- Writing ---------- */
+
+.rd-posts {
+  display: grid;
+}
+.rd-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 24px;
+  align-items: baseline;
+  padding: 14px 0;
+  box-shadow: inset 0 1px 0 var(--rd-line);
+  color: inherit;
+}
+.rd-post:last-child {
+  box-shadow:
+    inset 0 1px 0 var(--rd-line),
+    inset 0 -1px 0 var(--rd-line);
+}
+.rd-post-title {
+  font-family: var(--rd-serif);
+  font-weight: 400;
+  font-size: clamp(17px, 0.5vw + 15px, 20px);
+  line-height: 1.3;
+  transition: color 160ms ease;
+}
+@media (hover: hover) {
+  a.rd-post:hover .rd-post-title {
+    color: #fff;
+  }
+}
+.rd-post-summary {
+  grid-column: 1;
+  font-size: 14px;
+  color: var(--rd-ink-3);
+}
+.rd-post-status {
+  grid-row: 1;
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--rd-ink-3);
+}
+
+/* ---------- Footer ---------- */
+
+.rd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding-top: 40px;
+  padding-bottom: 112px;
+}
+.rd-footer-name {
+  font-family: var(--rd-serif);
+  font-size: clamp(18px, 0.4vw + 16px, 20px);
+  line-height: 1.25;
+}
+.rd-footer-chips {
+  margin-top: 0;
+}
+
+/* ---------- Dock ---------- */
+/* No stroke: the bar is set apart by its lighter surface alone. */
+
+.rd-dock {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(26, 26, 26, 0.82);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+}
+.rd-dock-pill {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  background: var(--rd-pill);
+  pointer-events: none;
+}
+.rd-dock-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--rd-ink-2);
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+.rd-dock-item[data-active="true"] {
+  color: var(--rd-bg);
+}
+@media (hover: hover) {
+  .rd-dock-item:not([data-active="true"]):hover {
+    color: var(--rd-ink);
+  }
+}
+
+/* ---------- Standalone pages ---------- */
+
+.rd-page {
+  max-width: calc(var(--rd-max) + var(--rd-pad) * 2);
+  margin-inline: auto;
+  padding: clamp(40px, 6vw, 72px) var(--rd-pad) 24px;
+}
+.rd-page-narrow {
+  max-width: calc(760px + var(--rd-pad) * 2);
+}
+.rd-page-lede {
+  margin-top: 8px;
+  max-width: 34rem;
+  color: var(--rd-ink-2);
+}
+.rd-article p {
+  margin-top: 1.1em;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--rd-ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd *,
+  .rd *::before,
+  .rd *::after {
+    transition-duration: 1ms !important;
+  }
+  .rd-card:hover .rd-media {
+    transform: none !important;
+  }
+}
+
+/* The stack's sticky frame already leaves room below for the dock and peeks. */
+.rd-stack-section + .rd-section {
+  padding-top: 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1023px) {
+  .rd-profile-inner {
+    padding: 40px 28px;
+  }
+  /* Tablets: a landscape card sized to its content, not stretched to the screen's height,
+     pinned in the middle of the screen. */
+  .rd-stack-sticky {
+    top: max(0px, calc((100svh - var(--rd-stage-h, 100svh)) / 2));
+    height: auto;
+    padding-bottom: 32px;
+  }
+  .rd-stack-viewport {
+    flex: none;
+    height: min(600px, 62svh);
+  }
+}
+
+@media (max-width: 760px) {
+  /* Work stack: a short stack, only as tall as it needs to be. */
+  .rd-stack-sticky {
+    height: auto;
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+  .rd-stack-viewport {
+    flex: none;
+    height: min(400px, 56svh);
+    padding-bottom: 36px;
+  }
+  .rd-section-head {
+    margin-bottom: 16px;
+  }
+  .rd-card-info {
+    padding: 12px 16px 14px;
+  }
+  .rd-card-info .rd-touch-only {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rd-card-visual[data-frame="screen"] .rd-media {
+    left: 6%;
+    top: 8%;
+    width: 94%;
+  }
+  .rd-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 32px;
+    padding-bottom: 104px;
+  }
+  .rd-footer-chips {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .rd {
+    font-size: 14.5px;
+  }
+  .rd-profile {
+    padding: 10px;
+  }
+  .rd-profile-inner {
+    padding: 32px 20px;
+  }
+  .rd-avatar {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 24px;
+  }
+  .rd-profile-role {
+    font-size: 13.5px;
+  }
+  .rd-chip {
+    height: 32px;
+    padding: 0 13px;
+    font-size: 13.5px;
+  }
+  .rd-chips {
+    margin-top: 24px;
+  }
+  .rd-section {
+    padding-block: 32px;
+  }
+  .rd-post {
+    padding: 12px 0;
+  }
+  .rd-post-summary {
+    font-size: 13.5px;
+  }
+  .rd-dock-item {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+  .rd-cap {
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    padding: 7px 9px;
+  }
+  .rd-cap-title {
+    font-size: 12px;
+  }
+}
+
+/* Keep "Email" centred while the hidden "Copied" sets the chip width. */
+.rd-chip .rd-btn-swap {
+  text-align: center;
+}
+
+/* Profile: the content group is centred in the panel; its contents read left-aligned. */
+.rd-profile-inner {
+  text-align: left;
+}
+.rd-profile-group {
+  width: min(100%, 320px);
+}
+.rd-profile-group .rd-profile-intro {
+  max-width: none;
+}
+.rd-profile-group .rd-chips {
+  justify-content: flex-start;
+}
+.rd-chip {
+  padding: 0 11px;
+}
+
+/* ---------- Toast (above the dock) ---------- */
+.rd-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--rd-pill);
+  color: var(--rd-bg);
+  font-size: 13.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.rd-toast svg {
+  width: 14px;
+  height: 14px;
+}
+button.rd-dock-item {
+  cursor: pointer;
+}
+
+/* ---------- Hero video playback ---------- */
+/* One toggle per video tile, sharing the tile's grid area and pinned inside its media's top-right
+   corner. It appears on the tile being hovered; while paused it stays on every video tile so the
+   paused state is visible. Always shown on touch, and on keyboard focus. */
+.rd-vid-toggle {
+  align-self: start;
+  justify-self: end;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 24px 24px 0 0;
+  border-radius: 999px;
+  color: var(--rd-ink);
+  background: rgb(7 7 7 / 0.62);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 180ms ease-out,
+    transform 140ms var(--rd-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.rd-vid-toggle svg {
+  width: 12px;
+  height: 12px;
+}
+.rd-vid-toggle:active {
+  transform: scale(0.92);
+}
+.rd-cell:hover + .rd-vid-toggle,
+.rd-cell:focus-visible + .rd-vid-toggle,
+.rd-vid-toggle:hover,
+.rd-vid-toggle[data-paused="true"],
+.rd-vid-toggle:focus-visible {
+  opacity: 1;
+}
+.rd-vid-toggle:focus-visible {
+  outline: 2px solid var(--rd-ink);
+  outline-offset: 2px;
+}
+/* The toggle sits over its tile but isn't inside it: keep the tile's caption up while it's hovered. */
+@media (hover: hover) {
+  .rd-cell:has(+ .rd-vid-toggle:hover) .rd-cap,
+  .rd-cell:has(+ .rd-vid-toggle:hover) .rd-cap > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: none) {
+  .rd-vid-toggle {
+    opacity: 1;
+  }
+}
+@media (max-width: 560px) {
+  .rd-vid-toggle {
+    margin: 16px 16px 0 0;
+  }
+}
+
+/* Pages without the dock (case studies) don't need room for it below the footer. */
+.rd[data-dock="off"] .rd-footer {
+  padding-bottom: 48px;
+}
+@media (max-width: 560px) {
+  .rd[data-dock="off"] .rd-footer {
+    padding-bottom: 40px;
+  }
+}
+
+/* ---------- Playground piece, full screen ---------- */
+.rd-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 56px);
+  cursor: zoom-out;
+}
+.rd-ov[data-closing] {
+  pointer-events: none;
+}
+.rd-ov-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--rd-bg);
+  pointer-events: none;
+}
+.rd-ov-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(1240px, 100%);
+}
+.rd-ov-media-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+/* Sized from the video's own ratio, so its final box is known before it loads. Moved and clipped by JS. */
+.rd-ov-media {
+  position: relative;
+  width: min(100%, calc((100svh - 200px) * var(--r)));
+  aspect-ratio: var(--r);
+  overflow: hidden;
+  background: var(--rd-light);
+  transform-origin: 50% 50%;
+  will-change: transform, clip-path;
+  cursor: auto;
+}
+.rd-ov-media video,
+.rd-ov-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rd-ov-info {
+  display: grid;
+  gap: 4px;
+  max-width: 560px;
+  text-align: center;
+}
+.rd-ov-title {
+  display: inline-flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--rd-serif);
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--rd-ink);
+}
+.rd-ov-arrow {
+  display: inline-flex;
+  align-self: center;
+  color: var(--rd-ink-2);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 180ms ease-out,
+    transform 220ms var(--rd-ease);
+}
+a.rd-ov-title:focus-visible .rd-ov-arrow {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  a.rd-ov-title:hover .rd-ov-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* No hover on touch: show the arrow so the link is discoverable */
+@media (hover: none) {
+  .rd-ov-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rd-ov-text {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--rd-ink-2);
+  text-wrap: pretty;
+}
+.rd-ov-close {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--rd-ink);
+  background: var(--rd-light);
+  box-shadow: inset 0 0 0 1px var(--rd-line);
+  cursor: pointer;
+  transition: transform 160ms var(--rd-ease), background-color 160ms ease;
+}
+.rd-ov-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+.rd-ov-close svg {
+  width: 16px;
+  height: 16px;
+}
+.rd-ov-close:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) {
+  .rd-ov-close:hover {
+    background: #1a1a1a;
+  }
+}
+@media (max-width: 560px) {
+  .rd-ov-media {
+    width: min(100%, calc((100svh - 220px) * var(--r)));
+  }
+  .rd-ov-title {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-ov-arrow {
+    transition: opacity 180ms ease-out;
+    transform: none;
+  }
+}

@@ -6,8 +6,14 @@ import { propheski } from "./propheski";
 import type { CaseStudy } from "./types";
 import { vendorConnect } from "./vendor-connect";
 
-/** Archived case studies — omitted from homepage, sitemap, and public routes */
-export const hiddenCaseStudySlugs = ["cbf-flo-v1", "vendor-connect"] as const;
+/**
+ * Archived case studies — omitted from homepage, sitemap, and public routes (they 404).
+ * Onarvo Desk, Homeward and Propheski use the older layout and are hidden for now; remove a slug to bring it back.
+ */
+export const hiddenCaseStudySlugs = ["cbf-flo-v1", "vendor-connect", "onarvo-desk", "homeward", "propheski"] as const;
+
+/** The pre-redesign homepage at /classic links to the older case studies, so it is hidden with them. */
+export const showClassicHome = false;
 
 export const caseStudies: Record<string, CaseStudy> = {
   "cbf-flo-v1": cbfFlo,

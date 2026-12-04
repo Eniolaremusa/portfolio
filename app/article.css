@@ -1,0 +1,717 @@
+/*
+ * Editorial case study layout. Lives inside .rd (dark system, tokens from redesign.css).
+ * Desktop: 180px sticky contents, then a 928px body: images full width, text in a 660px column centred over them.
+ */
+
+.ar-layout {
+  --ar-text: 660px;
+  --ar-wide: 928px;
+  --ar-body-ink: #c9c6c0;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 64px;
+  max-width: calc(var(--rd-max) + var(--rd-pad) * 2);
+  margin-inline: auto;
+  padding: clamp(40px, 6vw, 72px) var(--rd-pad) 0;
+}
+
+/* ---------- Contents (desktop) ---------- */
+
+.ar-toc {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.ar-back {
+  display: inline-flex;
+  gap: 6px;
+  color: var(--rd-ink-3);
+  transition: color 160ms ease;
+}
+@media (hover: hover) {
+  .ar-back:hover {
+    color: var(--rd-ink);
+  }
+}
+.ar-toc-track {
+  position: relative;
+  margin-top: 32px;
+  padding-left: 14px;
+  box-shadow: inset 1px 0 0 var(--rd-line);
+}
+.ar-toc-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  background: var(--rd-ink);
+}
+.ar-toc-list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ar-toc-list a {
+  display: block;
+  padding: 5px 0;
+  color: var(--rd-ink-3);
+  transition: color 200ms ease;
+}
+.ar-toc-list a[data-active="true"] {
+  color: var(--rd-ink);
+}
+@media (hover: hover) {
+  .ar-toc-list a:hover {
+    color: var(--rd-ink-2);
+  }
+  .ar-toc-list a[data-active="true"]:hover {
+    color: var(--rd-ink);
+  }
+}
+
+/* ---------- Contents (tablet and mobile): a sticky bar that opens a list ---------- */
+
+.ar-tocbar {
+  display: none;
+}
+
+/* ---------- Article ---------- */
+
+/* Images span the full body width; text sits in a narrower column centred over them. */
+.ar-body {
+  min-width: 0;
+  max-width: var(--ar-wide);
+}
+.ar-body > :not(.ar-fig, .ar-section),
+.ar-section > :not(.ar-fig) {
+  max-width: var(--ar-text);
+  margin-inline: auto;
+}
+.ar-body p,
+.ar-body li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ar-body-ink);
+  text-wrap: pretty;
+}
+.ar-body > section > p,
+.ar-body > section > ul {
+  margin-top: 1.1em;
+}
+.ar-body strong {
+  font-weight: 500;
+  color: var(--rd-ink);
+}
+.ar-body ul {
+  list-style: none;
+  padding: 0;
+}
+.ar-body li {
+  position: relative;
+  padding-left: 20px;
+}
+.ar-body li + li {
+  margin-top: 0.6em;
+}
+.ar-body li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.78em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--rd-ink-3);
+}
+
+.ar-header {
+  padding-bottom: 8px;
+}
+.ar-title {
+  font-family: var(--rd-serif);
+  font-weight: 400;
+  font-size: clamp(27px, 0.5vw + 23px, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+.ar-body .ar-deck {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--rd-ink-3);
+}
+.ar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  margin-top: 32px;
+}
+.ar-meta dt {
+  font-size: 15px;
+  color: var(--rd-ink-3);
+}
+.ar-meta dd {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--rd-ink);
+}
+
+.ar-section {
+  scroll-margin-top: 40px;
+}
+.ar-h2 {
+  margin-top: 64px;
+  font-family: var(--rd-serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: var(--rd-ink);
+  text-wrap: balance;
+}
+.ar-h3 {
+  margin-top: 56px;
+  font-family: var(--rd-serif);
+  font-weight: 400;
+  font-size: clamp(20px, 0.4vw + 18px, 23px);
+  line-height: 1.25;
+  color: var(--rd-ink);
+}
+
+/* ---------- Figures ---------- */
+
+.ar-fig {
+  margin: 40px 0;
+}
+.ar-fig-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--rd-mid);
+  box-shadow: 0 0 0 1px var(--rd-line);
+}
+.ar-fig-media[data-plain] {
+  box-shadow: none;
+}
+.ar-fig-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ar-fig figcaption {
+  max-width: var(--ar-text);
+  margin: 12px auto 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--rd-ink-3);
+  text-wrap: pretty;
+}
+
+/* Compare: two states of one screen */
+.ar-seg {
+  position: relative;
+  display: inline-flex;
+  margin-bottom: 12px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--rd-mid);
+  box-shadow: inset 0 0 0 1px var(--rd-line);
+}
+.ar-seg-pill {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 999px;
+  background: var(--rd-pill);
+}
+.ar-seg button {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  color: var(--rd-ink-2);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.ar-seg button[aria-pressed="true"],
+.ar-seg button[aria-selected="true"] {
+  color: var(--rd-bg);
+}
+.ar-seg button:active {
+  transform: scale(0.97);
+}
+.ar-compare-stack {
+  display: grid;
+}
+.ar-compare-stack img {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(0.99);
+  transition:
+    opacity 260ms ease-out,
+    transform 320ms var(--rd-ease);
+}
+.ar-compare-stack img[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Margin notes ---------- */
+
+/* A short note set apart from the text by an indent and a hairline. */
+.ar-aside {
+  margin-top: 28px;
+  margin-bottom: 28px;
+  padding-left: 14px;
+  box-shadow: inset 1px 0 0 var(--rd-line);
+}
+.ar-body .ar-aside p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--rd-ink-2);
+}
+.ar-body .ar-aside .ar-aside-title {
+  margin-bottom: 4px;
+  color: var(--rd-ink);
+}
+
+/* ---------- Outcomes ---------- */
+
+.ar-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin-top: 36px;
+}
+.ar-stats > div {
+  padding-top: 16px;
+  box-shadow: inset 0 1px 0 var(--rd-line);
+}
+.ar-stats dt {
+  font-family: var(--rd-serif);
+  font-size: clamp(30px, 1vw + 24px, 38px);
+  line-height: 1.05;
+  color: var(--rd-ink);
+  font-variant-numeric: lining-nums;
+}
+.ar-stats dd {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--rd-ink-2);
+}
+
+/* ---------- Next case study ---------- */
+
+.ar-next {
+  display: grid;
+  gap: 4px;
+  margin-top: 72px;
+  padding-top: 24px;
+  box-shadow: inset 0 1px 0 var(--rd-line);
+  color: inherit;
+}
+.ar-next-label {
+  font-size: 13px;
+  color: var(--rd-ink-3);
+}
+.ar-next-title {
+  font-family: var(--rd-serif);
+  font-size: clamp(24px, 0.8vw + 19px, 30px);
+  line-height: 1.2;
+}
+.ar-next-title span {
+  display: inline-block;
+  transition: transform 240ms var(--rd-ease);
+}
+.ar-next-summary {
+  font-size: 15px;
+  color: var(--rd-ink-2);
+}
+@media (hover: hover) {
+  .ar-next:hover .ar-next-title span {
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- Tablet and mobile ---------- */
+
+@media (max-width: 1099px) {
+  .ar-layout {
+    display: block;
+    padding-top: 0;
+  }
+  .ar-toc {
+    display: none;
+  }
+  .ar-tocbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: block;
+    margin: 0 calc(-1 * var(--rd-pad)) 40px;
+    padding: 0 var(--rd-pad);
+    background: rgba(7, 7, 7, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: inset 0 -1px 0 var(--rd-line);
+  }
+  .ar-tocbar-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 680px;
+    height: 52px;
+    margin-inline: auto;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ar-tocbar-label {
+    color: var(--rd-ink-3);
+  }
+  .ar-tocbar-current {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--rd-ink);
+  }
+  .ar-tocbar-chev {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--rd-ink-2);
+  }
+  .ar-tocbar-panel {
+    position: absolute;
+    left: var(--rd-pad);
+    right: var(--rd-pad);
+    top: calc(100% + 6px);
+    max-width: 680px;
+    margin-inline: auto;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: var(--rd-light);
+    box-shadow: 0 0 0 1px var(--rd-line);
+    transform-origin: 50% 0;
+  }
+  .ar-tocbar-panel .ar-toc-list a {
+    padding: 9px 0;
+    font-size: 14.5px;
+  }
+  .ar-body {
+    max-width: 680px;
+    margin-inline: auto;
+    padding-right: 0;
+  }
+  .ar-section {
+    scroll-margin-top: 72px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ar-body p,
+  .ar-body li {
+    font-size: 16px;
+  }
+  .ar-h2 {
+    margin-top: 48px;
+  }
+  .ar-h3 {
+    margin-top: 44px;
+  }
+  .ar-fig {
+    margin: 32px 0;
+  }
+  .ar-fig-media {
+    border-radius: 10px;
+  }
+  .ar-stats {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .ar-meta {
+    gap: 14px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-compare-stack img {
+    transition: none;
+  }
+}
+
+/* Tabbed figure: notes share one grid cell so the caption height never jumps. */
+.ar-tabs-notes {
+  display: grid;
+}
+.ar-tabs-notes figcaption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.ar-tabs-notes figcaption[data-on="true"] {
+  opacity: 1;
+  transition-delay: 60ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-tabs-notes figcaption {
+    transition: none;
+  }
+}
+
+/* Portrait images sit centred in a landscape frame, so every figure shares one width and a sane height. */
+.ar-fig-media.ar-compare-stack {
+  aspect-ratio: 16 / 10 !important;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 24px;
+}
+.ar-compare-stack img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ar-tabs .ar-fig-media.ar-compare-stack {
+  aspect-ratio: auto !important;
+  padding: 0;
+}
+.ar-tabs .ar-compare-stack img {
+  height: auto;
+}
+@media (max-width: 560px) {
+  .ar-fig-media.ar-compare-stack {
+    aspect-ratio: 4 / 5 !important;
+    padding: 12px;
+  }
+}
+
+/* Phones: portrait screens side by side at one height, centred in a landscape frame. */
+.ar-fig-media.ar-phones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 3vw, 32px);
+  aspect-ratio: 16 / 10;
+  padding: clamp(16px, 4vw, 40px);
+}
+.ar-phones img {
+  width: auto;
+  height: 100%;
+  max-width: calc((100% - 2 * clamp(12px, 3vw, 32px)) / 2);
+  object-fit: contain;
+}
+.ar-phones[data-count="3"] img {
+  max-width: calc((100% - 2 * clamp(12px, 3vw, 32px)) / 3);
+}
+@media (max-width: 560px) {
+  .ar-fig-media.ar-phones {
+    aspect-ratio: 4 / 5;
+    padding: 16px 12px;
+  }
+  .ar-phones[data-count="1"] {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Asset placeholder (temporary, until screens are exported) */
+.ar-slot {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background: var(--rd-mid);
+  box-shadow: inset 0 0 0 1px var(--rd-line);
+  background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, 0.015) 14px 15px);
+}
+.ar-body .ar-slot-what {
+  max-width: 420px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--rd-ink-2);
+}
+.ar-slot-file {
+  font-size: 12.5px;
+  color: var(--rd-ink-3);
+}
+.ar-slot-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--rd-ink-2);
+  box-shadow: inset 0 0 0 1px var(--rd-line);
+}
+
+/* Before/after wipe: before on the left, after on the right, split at the handle */
+.ar-ba {
+  position: relative;
+  aspect-ratio: var(--ba-ratio);
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ar-ba-before {
+  position: absolute;
+  inset: 0;
+  background: var(--rd-mid);
+  will-change: clip-path;
+}
+/* contain: both screens inset on the frame, same box, so they still line up */
+.ar-ba[data-fit="contain"] .ar-ba-img {
+  object-fit: contain;
+  object-position: center;
+  padding: 24px;
+}
+@media (max-width: 560px) {
+  .ar-ba[data-fit="contain"] { aspect-ratio: 4 / 5; }
+  .ar-ba[data-fit="contain"] .ar-ba-img { padding: 12px; }
+}
+.ar-ba .ar-ba-img {
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+}
+.ar-ba-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background: var(--rd-mid);
+}
+.ar-ba-before .ar-ba-empty {
+  background: var(--rd-light);
+}
+.ar-body .ar-ba-empty p {
+  max-width: 360px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--rd-ink-2);
+}
+.ar-ba-empty code {
+  font-size: 12.5px;
+  color: var(--rd-ink-3);
+}
+.ar-ba-tag {
+  position: absolute;
+  top: 14px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #f2f0ec;
+  background: rgba(7, 7, 7, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.ar-ba-tag[data-side="before"] { left: 14px; }
+.ar-ba-tag[data-side="after"] { right: 14px; }
+/* Full-width layer moved by translateX(p%), so the line at its left edge sits at the split. */
+.ar-ba-handle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.ar-ba-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: #f2f0ec;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.ar-ba-knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 999px;
+  color: #0e0e0e;
+  background: #f2f0ec;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  cursor: ew-resize;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ar-ba-knob svg { width: 16px; height: 16px; }
+.ar-ba-knob:focus-visible {
+  outline: 2px solid var(--rd-ink);
+  outline-offset: 3px;
+}
+.ar-ba:active .ar-ba-knob { transform: scale(0.94); }
+@media (hover: hover) {
+  .ar-ba:hover .ar-ba-knob { transform: scale(1.06); }
+  .ar-ba:active .ar-ba-knob { transform: scale(0.94); }
+}
+@media (max-width: 560px) {
+  .ar-ba-knob { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+}
+
+/* Phone pairs: the slider takes the screen's shape, centred on the shared 16:10 stage */
+.ar-fig-media.ar-ba-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 16 / 10;
+  padding: clamp(16px, 4vw, 40px);
+}
+.ar-ba-stage .ar-ba {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+.ar-ba-stage .ar-ba .ar-ba-img {
+  object-fit: contain;
+}
+.ar-ba-stage .ar-ba-tag {
+  top: auto;
+  bottom: 14px;
+}
+@media (max-width: 560px) {
+  .ar-fig-media.ar-ba-stage {
+    aspect-ratio: 4 / 5;
+    padding: 16px 12px;
+  }
+}
+
+/* Captions: one short line, centred under the figure. Copy is kept to ~60 characters so it fits on a phone. */
+.ar-fig figcaption {
+  text-align: center;
+  text-wrap: balance;
+}
+@media (max-width: 560px) {
+  .ar-fig figcaption {
+    font-size: 12.5px;
+  }
+  .ar-next {
+    margin-top: 56px;
+  }
+}

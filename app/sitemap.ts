@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { homeCaseStudyOrder } from "@/data/home";
+import { showWriting, work } from "@/data/redesign";
 
 function getBaseUrl(): string {
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
@@ -11,19 +11,14 @@ function getBaseUrl(): string {
   return "http://localhost:3000";
 }
 
+/** Home, the case studies in Selected work, the playground, and writing when it is shown. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getBaseUrl();
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-    },
-    ...homeCaseStudyOrder
-      .filter((slug) => slug !== "deploy-design-system")
-      .map((slug) => ({
-      url: `${baseUrl}/${slug}`,
-      lastModified: new Date(),
-    })),
+  const paths = [
+    "",
+    ...work.filter((w) => !w.external).map((w) => w.href),
+    "/playground",
+    ...(showWriting ? ["/writing"] : []),
   ];
+  return paths.map((path) => ({ url: `${baseUrl}${path}`, lastModified: new Date() }));
 }

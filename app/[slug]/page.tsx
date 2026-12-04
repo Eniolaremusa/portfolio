@@ -17,6 +17,10 @@ export function generateStaticParams() {
   return [...caseStudySlugs, cbfFloV2.slug, onarvoDesk.slug]
     .filter((slug, index, slugs) => slugs.indexOf(slug) === index)
     .filter((slug) => !isHiddenCaseStudySlug(slug))
+    // /cbf-flo is now its own route (app/cbf-flo), the first editorial case study.
+    .filter((slug) => slug !== cbfFloV2.slug)
+    // /applatch is also its own editorial route (app/applatch).
+    .filter((slug) => slug !== "applatch")
     .map((slug) => ({ slug }));
 }
 

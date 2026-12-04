@@ -1,22 +1,15 @@
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
-import { HeroSection } from "@/components/home/HeroSection";
-import { HobbiesSection } from "@/components/home/HobbiesSection";
-import { PersonalExplorationsSection } from "@/components/home/PersonalExplorationsSection";
-import { showHobbiesSection } from "@/data/home";
+import { Hero } from "@/components/redesign/Hero";
+import { RdShell } from "@/components/redesign/RdShell";
+import { WorkStack } from "@/components/redesign/WorkStack";
+import { WritingSection } from "@/components/redesign/WritingSection";
+import { showWriting } from "@/data/redesign";
 
 export default function HomePage() {
   return (
-    <>
-      <Header />
-      <main>
-        <HeroSection />
-        <CaseStudiesSection />
-        <PersonalExplorationsSection />
-        {showHobbiesSection ? <HobbiesSection /> : null}
-      </main>
-      <Footer variant="home" />
-    </>
+    <RdShell>
+      <Hero />
+      <WorkStack />
+      {showWriting ? <WritingSection /> : null}
+    </RdShell>
   );
 }

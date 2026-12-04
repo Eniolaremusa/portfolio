@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { Crimson_Pro } from "next/font/google";
-import { GeistMono, GeistSans } from "geist/font";
+import { Crimson_Pro, Geist, Geist_Mono, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { PageLoadIntro } from "@/components/PageLoadIntro";
 import { heroContent } from "@/data/home";
-import { getPageIntroBlockingScript } from "@/lib/pageIntro";
 import "./globals.css";
 import "./vaul-drawer.css";
 
@@ -13,6 +10,27 @@ const crimsonPro = Crimson_Pro({
   weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-crimson-pro",
+});
+
+// Geist is only used by the older case study pages, so it isn't preloaded on every page.
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+  preload: false,
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 const siteUrl =
@@ -63,18 +81,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${crimsonPro.variable} ${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${crimsonPro.variable} ${inter.variable} ${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{ __html: getPageIntroBlockingScript() }}
-        />
-      </head>
       <body className="font-geist antialiased">
-        <div id="page-intro-splash" aria-hidden="true" />
         <div className="page-main mx-auto w-full max-w-viewport">{children}</div>
-        <PageLoadIntro />
         <Analytics />
       </body>
     </html>
