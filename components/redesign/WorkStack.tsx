@@ -170,6 +170,7 @@ function Card({
         <h3 className="rd-h3">{item.title}</h3>
         <p className="rd-small">{item.metric}</p>
         <p className="rd-small rd-touch-only">{item.summary}</p>
+        {item.external ? <span className="rd-sr-only"> Opens Figma in a new tab.</span> : null}
       </div>
       <motion.span className="rd-card-shade" style={{ opacity: shade }} aria-hidden />
     </>
@@ -182,7 +183,6 @@ function Card({
     onClick,
     onKeyDown: onKey,
     onFocus: () => !active && onPick(index),
-    "aria-label": `${item.title}. ${item.summary}${item.external ? " Opens Figma in a new tab." : ""}`,
   };
 
   return item.external ? (

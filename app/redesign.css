@@ -16,7 +16,7 @@ html:has(.rd) {
   --rd-pill: #e7e5e1;
   --rd-ink: #e7e5e1;
   --rd-ink-2: #a19e98;
-  --rd-ink-3: #6f6c67;
+  --rd-ink-3: #8a8781;
   --rd-line: #1a1a1a;
   --rd-line-2: #1a1a1a;
   --rd-serif: var(--font-crimson-pro), "Crimson Pro", Georgia, serif;
@@ -1404,4 +1404,17 @@ a.rd-ov-title:focus-visible .rd-ov-arrow {
 .rd-intro[data-phase="leaving"] .rd-intro-skip,
 .rd-intro[data-phase="done"] .rd-intro-skip {
   opacity: 0;
+}
+
+/* Read by screen readers, not shown. */
+.rd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

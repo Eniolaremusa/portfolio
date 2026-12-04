@@ -66,7 +66,7 @@ export const personalExplorations: PersonalExploration[] = [
     description:
       "Discover which crops are best suited to a piece of farmland using simulated USDA soil data.",
     video: "/Explorations/farm-ai.mp4",
-    poster: "/Explorations/farm-ai-poster.jpg",
+    poster: "/Explorations/farm-ai-poster.webp",
     prototypeUrl: "https://farm-ai-mu.vercel.app/",
   },
   {
@@ -75,7 +75,7 @@ export const personalExplorations: PersonalExploration[] = [
     description:
       "Find fonts that match your style by adjusting characteristics like warmth, presence, width, and serifness.",
     video: "/Explorations/font-selector.mp4",
-    poster: "/Explorations/font-selector-poster.jpg",
+    poster: "/Explorations/font-selector-poster.webp",
     prototypeUrl: "https://font-selector-phi.vercel.app/",
   },
   {
@@ -84,7 +84,7 @@ export const personalExplorations: PersonalExploration[] = [
     description:
       "Explore buying stocks on the web, from selecting a stock and entering an amount to completing a purchase.",
     video: "/Explorations/stock-purchase.mp4",
-    poster: "/Explorations/stock-purchase-poster.jpg",
+    poster: "/Explorations/stock-purchase-poster.webp",
     prototypeUrl: "https://stock-purchase-amber.vercel.app/",
   },
 ];
