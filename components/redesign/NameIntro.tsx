@@ -16,6 +16,7 @@ const FONTS = { brush, elegant, round } as const;
 /*
  * First visit of a session: my name in cursive, as a dotted tracing guide. The cursor becomes a drawing tool and
  * whatever it passes over fills in with ink. Nobody has to: at 80% of the intro the rest finishes itself.
+ * On phones there is no tracing: the guide appears and the name fills in straight away.
  * Then the sheet slides up and away to show the page.
  *
  * One thing at a time: the dotted name waits, the ink is the only thing that moves while tracing,
@@ -45,6 +46,10 @@ const PAD = 40;
 /** Spacing of the guide's dots, in screen pixels. */
 const DOT = 6;
 const DEV = process.env.NODE_ENV === "development";
+/** Phones: too small to trace comfortably, so the name fills in on its own right after the guide appears. */
+const AUTO_ONLY = "(max-width: 760px)";
+/** On phones, how long the dotted guide shows before the ink fills it. */
+const AUTO_ONLY_DELAY = 220;
 
 type Phase = "off" | "trace" | "auto" | "done" | "leaving";
 type Pt = { x: number; y: number };
@@ -131,6 +136,7 @@ export function NameIntro() {
   const [phase, setPhase] = useState<Phase>("off");
   const [box, setBox] = useState<Box | null>(null);
   const [touched, setTouched] = useState(false);
+  const [autoOnly, setAutoOnly] = useState(false);
   /** Drawing units per screen pixel, so the guide's dots keep one size on every screen. */
   const [unit, setUnit] = useState(1);
   const unitRef = useRef(1);
@@ -185,6 +191,7 @@ export function NameIntro() {
   useLayoutEffect(() => {
     if (!document.documentElement.classList.contains(PAGE_INTRO_HTML_CLASS)) return;
     document.documentElement.style.overflow = "hidden";
+    setAutoOnly(window.matchMedia(AUTO_ONLY).matches);
     go("trace");
     return () => {
       document.documentElement.style.overflow = "";
@@ -297,6 +304,10 @@ export function NameIntro() {
   // The clock: trace freely, then the name finishes itself.
   useEffect(() => {
     if (!box || phase !== "trace") return;
+    if (autoOnly) {
+      const id = window.setTimeout(() => !live.current.hold && go("auto"), AUTO_ONLY_DELAY);
+      return () => window.clearTimeout(id);
+    }
     const t0 = performance.now();
     const id = window.setInterval(() => {
       if (phaseRef.current !== "trace" || live.current.hold) return;
@@ -305,7 +316,7 @@ export function NameIntro() {
       if (t >= DURATION * AUTO_AT && (!busy || t >= HARD_CAP)) go("auto");
     }, 80);
     return () => window.clearInterval(id);
-  }, [box, phase]);
+  }, [box, phase, autoOnly]);
 
   // The finish: the rest of the name fills in, in the chosen way. The tool stays where the person left it.
   useEffect(() => {
@@ -527,11 +538,13 @@ export function NameIntro() {
         }}
         data-phase={phase}
         data-touched={touched || undefined}
+        data-auto={autoOnly || undefined}
         data-tool={v.tool.kind}
         style={{
           ...({ "--ni-ink": v.colour.ink, "--ni-guide": v.colour.guide, "--ni-bg": v.colour.background } as CSSProperties),
         }}
         onPointerMove={(e) => {
+          if (autoOnly) return;
           const p = { x: e.clientX, y: e.clientY };
           touch.current = e.pointerType !== "mouse";
           if (e.pointerType === "mouse" || e.buttons) {
@@ -541,6 +554,7 @@ export function NameIntro() {
           }
         }}
         onPointerDown={(e) => {
+          if (autoOnly) return;
           touch.current = e.pointerType !== "mouse";
           const p = { x: e.clientX, y: e.clientY };
           if (touch.current) tip.current = p;

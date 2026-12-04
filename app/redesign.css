@@ -256,6 +256,16 @@ html:has(.rd) {
 .rd-profile-inner > .rd-glow-right {
   rotate: -90deg;
 }
+/* voice-glow fades in over 0.6s with a plain ease; on hover the glow should answer at once. */
+.rd-profile-inner > .rd-glow[data-active] {
+  animation-duration: 0.16s;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.rd-profile-inner > .rd-glow[data-fading] {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 .rd-glow-fill {
   width: 100%;
   height: 100%;
@@ -1316,6 +1326,13 @@ a.rd-ov-title:focus-visible .rd-ov-arrow {
 }
 .rd-intro[data-phase="leaving"] {
   pointer-events: none;
+}
+/* Phones fill the name in on their own: no drawing tool, nothing to trace. */
+.rd-intro[data-auto] {
+  cursor: auto;
+}
+.rd-intro[data-auto] .rd-intro-tool {
+  display: none;
 }
 .rd-intro-stage {
   display: grid;
