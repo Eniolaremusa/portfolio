@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArtifactOverlay } from "@/components/redesign/ArtifactOverlay";
 import { PeekGroup } from "@/components/redesign/Peek";
 import { ProfileGlow } from "@/components/redesign/ProfileGlow";
@@ -19,26 +19,24 @@ import {
 const AREAS = ["a", "b", "c", "d"] as const;
 
 /**
- * Plays only while on screen and not paused, so four loops never run off-screen.
- * Pausing keeps the current frame; resuming continues from it.
+ * Still at rest; plays while its tile is hovered (or focused) and pauses where it was when the pointer leaves,
+ * so only the piece the visitor points at moves. `warm` starts the download once the pointer is in the hero,
+ * so a tile is ready by the time the pointer reaches it; until then nothing but the poster loads.
  */
-function CellVideo({ item, paused }: { item: Artifact; paused: boolean }) {
+function CellVideo({ item, playing, warm }: { item: Artifact; playing: boolean; warm: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
+    if (!v || !warm || v.readyState > 0) return;
+    v.preload = "auto";
+    v.load();
+  }, [warm]);
+  useEffect(() => {
+    const v = ref.current;
     if (!v) return;
-    if (paused) {
-      v.pause();
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) =>
-        entry.isIntersecting ? v.play().catch(() => {}) : v.pause(),
-      { threshold: 0.2 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, [paused]);
+    if (playing) v.play().catch(() => {});
+    else v.pause();
+  }, [playing]);
   return (
     <video
       ref={ref}
@@ -53,38 +51,27 @@ function CellVideo({ item, paused }: { item: Artifact; paused: boolean }) {
   );
 }
 
-function PlaybackIcon({ paused }: { paused: boolean }) {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden>
-      {paused ? (
-        <path d="M5.5 3.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L6.4 3.3a.6.6 0 0 0-.9.5Z" fill="currentColor" />
-      ) : (
-        <>
-          <rect x="4" y="3.5" width="2.6" height="9" rx="0.8" fill="currentColor" />
-          <rect x="9.4" y="3.5" width="2.6" height="9" rx="0.8" fill="currentColor" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 /** Opens the piece full screen; the link to the live piece lives in the overlay. */
 function Cell({
   item,
   area,
-  paused,
+  playing,
+  warm,
+  onHover,
   onOpen,
 }: {
   item: Artifact;
   area: string;
-  paused: boolean;
+  playing: boolean;
+  warm: boolean;
+  onHover: (on: boolean) => void;
   onOpen: (item: Artifact, from: HTMLElement) => void;
 }) {
   const body = (
     <>
       <span className="rd-cell-media">
         {item.video ? (
-          <CellVideo item={item} paused={paused} />
+          <CellVideo item={item} playing={playing} warm={warm} />
         ) : (
           <Image
             src={item.poster}
@@ -111,6 +98,10 @@ function Cell({
       className="rd-cell"
       style={{ gridArea: area }}
       onClick={(e) => onOpen(item, e.currentTarget)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && onHover(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && onHover(false)}
+      onFocus={(e) => e.currentTarget.matches(":focus-visible") && onHover(true)}
+      onBlur={() => onHover(false)}
       aria-haspopup="dialog"
       aria-label={`${item.title}. ${item.description} Opens full screen.`}
     >
@@ -123,18 +114,22 @@ export function Hero() {
   const cells = heroCells.map((slug) =>
     artifacts.find((a) => a.slug === slug)!,
   );
-  // One playback state for all four videos. Until the visitor chooses, reduced motion means
-  // no autoplay. Leaving or re-entering the hero never changes it.
+  // Videos play only on the tile being hovered or focused, never with reduced motion (the full-screen
+  // view still plays them, with controls). On touch screens there is no hover: tiles stay still, and a tap
+  // opens the piece full screen, where it plays.
   const reduce = useReducedMotion();
-  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
-  const paused = choice ? choice === "pause" : !!reduce;
-  // Full-screen view. The tiles pause underneath it so only one video plays.
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [warm, setWarm] = useState(false);
+  // Full-screen view. The tiles stay still underneath it.
   const [open, setOpen] = useState<Artifact | null>(null);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
   const closed = useCallback(() => setOpen(null), []);
   return (
     <section id="intro" className="rd-wrap rd-hero" aria-label="Introduction">
-      <div className="rd-grid">
+      <div
+        className="rd-grid"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setWarm(true)}
+      >
         <div className="rd-profile">
           <ProfileGlow className="rd-profile-inner">
             <div className="rd-profile-group">
@@ -173,32 +168,19 @@ export function Hero() {
             </div>
           </ProfileGlow>
         </div>
-        {/* Each video tile gets its own toggle, placed right after it so CSS can reveal it on that
-            tile's hover. Every toggle drives the one shared playback state. */}
         {cells.map((item, i) => (
-          <Fragment key={item.slug}>
-            <Cell
-              item={item}
-              area={AREAS[i]}
-              paused={paused || !!open}
-              onOpen={(it, from) => {
-                setOpener(from);
-                setOpen(it);
-              }}
-            />
-            {item.video ? (
-              <button
-                type="button"
-                className="rd-vid-toggle"
-                style={{ gridArea: AREAS[i] }}
-                data-paused={paused}
-                onClick={() => setChoice(paused ? "play" : "pause")}
-                aria-label={paused ? "Play all videos" : "Pause all videos"}
-              >
-                <PlaybackIcon paused={paused} />
-              </button>
-            ) : null}
-          </Fragment>
+          <Cell
+            key={item.slug}
+            item={item}
+            area={AREAS[i]}
+            playing={hovered === item.slug && !open && !reduce}
+            warm={warm && !reduce}
+            onHover={(on) => setHovered((h) => (on ? item.slug : h === item.slug ? null : h))}
+            onOpen={(it, from) => {
+              setOpener(from);
+              setOpen(it);
+            }}
+          />
         ))}
       </div>
       {open && opener ? <ArtifactOverlay item={open} origin={opener} onClosed={closed} /> : null}

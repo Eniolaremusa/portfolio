@@ -382,22 +382,20 @@ body:has(.rd) {
   height: 34px;
   padding: 0 15px;
   border-radius: 999px;
-  border: 1px solid var(--rd-line);
+  background: #1f1f1f;
   font-size: 14px;
-  color: var(--rd-ink-2);
+  color: var(--rd-ink);
   cursor: pointer;
   transition:
     color 200ms ease,
     background-color 200ms ease,
-    border-color 200ms ease,
     transform 160ms var(--rd-ease);
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) {
   .rd-chip:hover {
     color: var(--rd-ink);
-    background: var(--rd-light);
-    border-color: var(--rd-light);
+    background: #2a2a2a;
   }
 }
 .rd-chip:active {
@@ -1118,69 +1116,6 @@ body:has(.rd) {
 }
 button.rd-dock-item {
   cursor: pointer;
-}
-
-/* ---------- Hero video playback ---------- */
-/* One toggle per video tile, sharing the tile's grid area and pinned inside its media's top-right
-   corner. It appears on the tile being hovered; while paused it stays on every video tile so the
-   paused state is visible. Always shown on touch, and on keyboard focus. */
-.rd-vid-toggle {
-  align-self: start;
-  justify-self: end;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  margin: 24px 24px 0 0;
-  border-radius: 999px;
-  color: var(--rd-ink);
-  background: rgb(7 7 7 / 0.62);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  cursor: pointer;
-  opacity: 0;
-  transition:
-    opacity 180ms ease-out,
-    transform 140ms var(--rd-ease);
-  -webkit-tap-highlight-color: transparent;
-}
-.rd-vid-toggle svg {
-  width: 12px;
-  height: 12px;
-}
-.rd-vid-toggle:active {
-  transform: scale(0.92);
-}
-.rd-cell:hover + .rd-vid-toggle,
-.rd-cell:focus-visible + .rd-vid-toggle,
-.rd-vid-toggle:hover,
-.rd-vid-toggle[data-paused="true"],
-.rd-vid-toggle:focus-visible {
-  opacity: 1;
-}
-.rd-vid-toggle:focus-visible {
-  outline: 2px solid var(--rd-ink);
-  outline-offset: 2px;
-}
-/* The toggle sits over its tile but isn't inside it: keep the tile's caption up while it's hovered. */
-@media (hover: hover) {
-  .rd-cell:has(+ .rd-vid-toggle:hover) .rd-cap,
-  .rd-cell:has(+ .rd-vid-toggle:hover) .rd-cap > * {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (hover: none) {
-  .rd-vid-toggle {
-    opacity: 1;
-  }
-}
-@media (max-width: 560px) {
-  .rd-vid-toggle {
-    margin: 16px 16px 0 0;
-  }
 }
 
 /* Pages without the dock (case studies) don't need room for it below the footer. */
