@@ -27,7 +27,7 @@ export const offScreen = [
 ] as const;
 
 /** The four grid cells around the profile, in order: top left, bottom left, top right, bottom right. */
-export const heroCells = ["font-selector", "farm-ai", "stock-purchase", "expense-summary"] as const;
+export const heroCells = ["font-selector", "health-prog", "stock-purchase", "expense-summary"] as const;
 
 export interface WorkItem {
   slug: string;
@@ -121,6 +121,17 @@ export const artifacts: Artifact[] = [
     video: "/Explorations/font-selector.mp4",
     ratio: "1600 / 1200",
     aspect: "4 / 3",
+  },
+  {
+    slug: "health-prog",
+    title: "Health Prog",
+    description: "Visuals embedded in scientific papers, so a dense passage is easier to understand.",
+    href: "https://healthprog.vercel.app/#reading",
+    external: true,
+    poster: "/Explorations/health-prog-poster.webp",
+    video: "/Explorations/health-prog.mp4",
+    ratio: "1600 / 978",
+    aspect: "4 / 5",
   },
   {
     slug: "farm-ai",
