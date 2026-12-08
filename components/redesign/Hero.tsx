@@ -19,12 +19,21 @@ import {
 const AREAS = ["a", "b", "c", "d"] as const;
 
 /**
- * Still at rest; plays while its tile is hovered (or focused) and pauses where it was when the pointer leaves,
- * so only the piece the visitor points at moves. `warm` starts the download once the pointer is in the hero,
- * so a tile is ready by the time the pointer reaches it; until then nothing but the poster loads.
+ * On desktop (`auto`) loops while on screen. Otherwise still, playing only while its tile is hovered or
+ * focused. `warm` starts the download once the pointer is in the hero; until then only the poster loads.
  */
-function CellVideo({ item, playing, warm }: { item: Artifact; playing: boolean; warm: boolean }) {
+function CellVideo({ item, playing, warm, auto }: { item: Artifact; playing: boolean; warm: boolean; auto: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // Autoplay (desktop): loops while on screen, so four loops never run off-screen.
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !auto) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [auto]);
+  const play = playing || (auto && inView);
   useEffect(() => {
     const v = ref.current;
     if (!v || !warm || v.readyState > 0) return;
@@ -34,9 +43,9 @@ function CellVideo({ item, playing, warm }: { item: Artifact; playing: boolean; 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (playing) v.play().catch(() => {});
+    if (play) v.play().catch(() => {});
     else v.pause();
-  }, [playing]);
+  }, [play]);
   return (
     <video
       ref={ref}
@@ -57,6 +66,7 @@ function Cell({
   area,
   playing,
   warm,
+  auto,
   onHover,
   onOpen,
 }: {
@@ -64,6 +74,7 @@ function Cell({
   area: string;
   playing: boolean;
   warm: boolean;
+  auto: boolean;
   onHover: (on: boolean) => void;
   onOpen: (item: Artifact, from: HTMLElement) => void;
 }) {
@@ -71,7 +82,7 @@ function Cell({
     <>
       <span className="rd-cell-media">
         {item.video ? (
-          <CellVideo item={item} playing={playing} warm={warm} />
+          <CellVideo item={item} playing={playing} warm={warm} auto={auto} />
         ) : (
           <Image
             src={item.poster}
@@ -114,12 +125,20 @@ export function Hero() {
   const cells = heroCells.map((slug) =>
     artifacts.find((a) => a.slug === slug)!,
   );
-  // Videos play only on the tile being hovered or focused, never with reduced motion (the full-screen
-  // view still plays them, with controls). On touch screens there is no hover: tiles stay still, and a tap
-  // opens the piece full screen, where it plays.
+  // Desktop: the videos autoplay while on screen. Phones and tablets: tiles stay still, and a tap opens the
+  // piece full screen, where it plays. Never with reduced motion (the full-screen view still plays, with controls).
   const reduce = useReducedMotion();
   const [hovered, setHovered] = useState<string | null>(null);
   const [warm, setWarm] = useState(false);
+  // On desktop (a mouse and a wide screen) the videos autoplay while on screen; elsewhere they stay still.
+  const [web, setWeb] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)");
+    const sync = () => setWeb(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   // Full-screen view. The tiles stay still underneath it.
   const [open, setOpen] = useState<Artifact | null>(null);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
@@ -175,6 +194,7 @@ export function Hero() {
             area={AREAS[i]}
             playing={hovered === item.slug && !open && !reduce}
             warm={warm && !reduce}
+            auto={web && !open && !reduce}
             onHover={(on) => setHovered((h) => (on ? item.slug : h === item.slug ? null : h))}
             onOpen={(it, from) => {
               setOpener(from);
