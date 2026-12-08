@@ -1,8 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
-import { ArticleHeader, ArticleLayout, Figure, NextProject, Section } from "@/components/article/blocks";
-import { BeforeAfter } from "@/components/article/BeforeAfter";
+import { ArticleHeader, ArticleLayout, NextProject, Section } from "@/components/article/blocks";
+import { LiveFigure } from "@/components/case-study/onarvo-live/LiveFigure";
 import { RdShell } from "@/components/redesign/RdShell";
 
 /*
@@ -18,13 +16,8 @@ export const metadata: Metadata = {
 };
 
 const img = (file: string) => `/images/onarvo-care/${file}`;
-/** The screen's path once it's exported to /public/images/onarvo-care, otherwise undefined (shows a placeholder). */
-const ready = (file: string) =>
-  fs.existsSync(path.join(process.cwd(), "public/images/onarvo-care", file)) ? img(file) : undefined;
-/** Old screens are 16:10, new ones slightly wider. Pairs share this frame, so each loses only a sliver of margin. */
-const PAIR_RATIO = "2576 / 1570";
-/** One side of a before/after pair. */
-const side = (file: string, alt: string) => ({ src: ready(file), alt, file: img(file) });
+/** The 2022 screens, all 2576 × 1610. The redesigned screens are a live, clickable copy of the app. */
+const old = (file: string, alt: string) => ({ src: img(file), alt, width: 2576, height: 1610 });
 
 const toc = [
   { id: "context", label: "Context" },
@@ -50,13 +43,7 @@ export default function OnarvoCarePage() {
           ]}
         />
 
-        <Figure
-          src={img("new-overview.png")}
-          alt="The redesigned medication overview for one patient: allergies, health conditions, care contacts, a medication summary and recent activity"
-          width={2576}
-          height={1530}
-          priority
-        />
+        <LiveFigure label="Onarvo Care, medication overview" start="overview" />
 
         <Section id="context" title="A look back at my own work">
           <p>
@@ -98,10 +85,10 @@ export default function OnarvoCarePage() {
             A care manager can see how the patient is doing, and whether anything is waiting on them, before opening a
             single prescription.
           </p>
-          <BeforeAfter
-            ratio={PAIR_RATIO}
-            before={side("old-medical-tab.png", "The old medical tab with its three cards")}
-            after={side("new-overview.png", "The new overview, with pending reviews and recent activity")}
+          <LiveFigure
+            label="Onarvo Care, patient overview"
+            start="overview"
+            before={old("old-medical-tab.png", "The old medical tab with its three cards")}
             caption="Before: three cards. After: what needs attention first."
           />
         </Section>
@@ -112,10 +99,11 @@ export default function OnarvoCarePage() {
             Each step asks one kind of question, so a care manager thinks about the drug, then how and when it&rsquo;s
             given, then checks it all once, instead of facing every field together.
           </p>
-          <BeforeAfter
-            ratio={PAIR_RATIO}
-            before={side("old-add-medication-form.png", "The old add medication form")}
-            after={side("new-form-details.png", "Step 1 of the new form, medication details")}
+          <LiveFigure
+            label="Onarvo Care, adding a prescription"
+            start="prescriptions"
+            adding
+            before={old("old-add-medication-form.png", "The old add medication form")}
             caption="Before: one long form. After: one kind of question per step."
           />
           <p>A few details let the form do more of the work:</p>
@@ -132,13 +120,7 @@ export default function OnarvoCarePage() {
             shows a visual of the drug type above its details, so &ldquo;Amlodipine, tablet, active&rdquo; reads at a
             glance.
           </p>
-          <Figure
-            src={img("new-prescription-detail.png")}
-            alt="Prescription details for Amlodipine: a tablet illustration with strength, form, route and status, beside the record, schedule and administration details"
-            width={2576}
-            height={1531}
-            caption="The drug type first, then the details."
-          />
+          <LiveFigure label="Onarvo Care, prescriptions" start="prescriptions" caption="The drug type first, then the details." />
         </Section>
 
         <Section id="monitoring" title="Monitoring by day, not by grid">
@@ -151,10 +133,10 @@ export default function OnarvoCarePage() {
             with its name, dosage, type, time and status, and any dose opens for details or edits. A list view shows
             the same doses week by week.
           </p>
-          <BeforeAfter
-            ratio={PAIR_RATIO}
-            before={side("old-monitoring-grid.png", "The old monthly monitoring grid with status codes")}
-            after={side("new-calendar.png", "The new calendar with a day selected and its doses listed")}
+          <LiveFigure
+            label="Onarvo Care, monitoring"
+            start="monitoring"
+            before={old("old-monitoring-grid.png", "The old monthly monitoring grid with status codes")}
             caption="Before: a month of narrow columns. After: one day at a time."
           />
         </Section>
@@ -178,13 +160,7 @@ export default function OnarvoCarePage() {
               system stay accountable.
             </li>
           </ul>
-          <Figure
-            src={img("new-rules.png")}
-            alt="Rule builder: when an outcome is recorded, if the outcome is Not taken for any medication, notify the care manager in-app. If no rule matches, there is no follow-up."
-            width={2576}
-            height={1535}
-            caption="Rules run top to bottom; the first match decides."
-          />
+          <LiveFigure label="Onarvo Care, rules" start="rules" caption="Rules run top to bottom; the first match decides." />
         </Section>
 
         <Section id="looking-back" title="Looking back">

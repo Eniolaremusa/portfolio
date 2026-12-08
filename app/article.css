@@ -91,8 +91,8 @@
   max-width: var(--ar-text);
   margin-inline: auto;
 }
-.ar-body p,
-.ar-body li {
+.ar-body p:not(.oc *),
+.ar-body li:not(.oc *) {
   font-size: 17px;
   line-height: 1.7;
   color: var(--ar-body-ink);
@@ -102,22 +102,22 @@
 .ar-body > section > ul {
   margin-top: 1.1em;
 }
-.ar-body strong {
+.ar-body strong:not(.oc *) {
   font-weight: 500;
   color: var(--rd-ink);
 }
-.ar-body ul {
+.ar-body ul:not(.oc *) {
   list-style: none;
   padding: 0;
 }
-.ar-body li {
+.ar-body li:not(.oc *) {
   position: relative;
   padding-left: 20px;
 }
-.ar-body li + li {
+.ar-body li:not(.oc *) + li {
   margin-top: 0.6em;
 }
-.ar-body li::before {
+.ar-body li:not(.oc *)::before {
   content: "";
   position: absolute;
   left: 4px;
@@ -184,6 +184,7 @@
 }
 
 /* ---------- Figures ---------- */
+/* Body text rules skip .oc: the live Onarvo Care prototype brings its own type. */
 
 .ar-fig {
   margin: 40px 0;
@@ -439,8 +440,8 @@
 }
 
 @media (max-width: 560px) {
-  .ar-body p,
-  .ar-body li {
+  .ar-body p:not(.oc *),
+  .ar-body li:not(.oc *) {
     font-size: 16px;
   }
   .ar-h2 {
