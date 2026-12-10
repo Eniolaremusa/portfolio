@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { CHANNELS, OUTCOMES, RECIPIENTS, type Action, type Condition, type Rule } from "./data";
+import { CHANNELS, OUTCOMES, RECIPIENTS, ruleShadows, type Action, type Condition, type Rule, type RuleShadow } from "./data";
 import { GripIcon, Icon } from "./icons";
 import { Select, type Live } from "./OnarvoLive";
 
@@ -23,6 +23,13 @@ export function Rules({ live }: { live: Live }) {
   const update = (id: string, patch: Partial<Rule>) => commit(live.rules.map((r) => (r.id === id ? { ...r, ...patch } : r)));
 
   const medOptions = [{ value: "any", label: "Any medication" }, ...live.meds.map((m) => ({ value: m.id, label: m.name }))];
+  const shadows = ruleShadows(live.rules, live.meds.map((m) => m.id));
+  const moveAbove = (id: string, beforeId: string) => {
+    const moving = live.rules.find((x) => x.id === id)!;
+    const rest = live.rules.filter((x) => x.id !== id);
+    const at = rest.findIndex((x) => x.id === beforeId);
+    commit([...rest.slice(0, at), moving, ...rest.slice(at)]);
+  };
   const outcomeOptions = [{ value: "any", label: "Any outcome" }, ...OUTCOMES.filter((o) => o.value !== "taken")];
 
   return (
@@ -60,6 +67,8 @@ export function Rules({ live }: { live: Live }) {
                 rule={r}
                 index={i}
                 count={live.rules.length}
+                shadow={shadows[i]}
+                onMoveAbove={(beforeId) => moveAbove(r.id, beforeId)}
                 medOptions={medOptions}
                 outcomeOptions={outcomeOptions}
                 onChange={(patch) => update(r.id, patch)}
@@ -113,6 +122,8 @@ function RuleCard({
   rule: r,
   index,
   count,
+  shadow,
+  onMoveAbove,
   medOptions,
   outcomeOptions,
   onChange,
@@ -122,6 +133,8 @@ function RuleCard({
   rule: Rule;
   index: number;
   count: number;
+  shadow: RuleShadow | null;
+  onMoveAbove: (beforeId: string) => void;
   medOptions: { value: string; label: string }[];
   outcomeOptions: { value: string; label: string }[];
   onChange: (patch: Partial<Rule>) => void;
@@ -156,6 +169,23 @@ function RuleCard({
           <Icon name="TrashBinTrash" size={16} />
         </button>
       </div>
+
+      {shadow ? (
+        <div className="oc-rule-warn" role="status">
+          <p>
+            {shadow.byId
+              ? shadow.coveredByOne
+                ? `This rule won't run. Rule ${shadow.byIndex} already covers these conditions.`
+                : "This rule won't run. Earlier rules already cover these conditions."
+              : "This rule won't run. No outcome can match these conditions."}
+          </p>
+          {shadow.byId ? (
+            <button type="button" onClick={() => onMoveAbove(shadow.byId)}>
+              Move above Rule {shadow.byIndex}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="oc-rule-sec">
         {r.conditions.map((c, i) => (

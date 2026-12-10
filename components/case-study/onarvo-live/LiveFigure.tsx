@@ -25,13 +25,13 @@ export function LiveFigure({
   const [showBefore, setShowBefore] = useState(false);
   const reduce = useReducedMotion();
   const id = useId();
-  const views = before ? (["Redesign", "2022"] as const) : null;
+  const views = before ? (["Today", "2022"] as const) : null;
 
   return (
     <figure className="ar-fig oc-fig" data-size="wide">
       {views ? (
         <div className="oc-fig-bar">
-          <div className="ar-seg" role="tablist" aria-label={`${label}: redesign or original`}>
+          <div className="ar-seg" role="tablist" aria-label={`${label}: today or 2022`}>
             {views.map((v, i) => {
               const on = (i === 1) === showBefore;
               return (

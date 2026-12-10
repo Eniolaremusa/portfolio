@@ -127,7 +127,6 @@ export function OnarvoLive({ start = "overview", adding = false, label }: { star
     setOpenId,
   };
 
-  const pending = reviews.filter((r) => r.status === "pending").length;
   const current = TABS.find((t) => t.id === tab)!;
 
   function onTabKey(e: KeyboardEvent) {
@@ -177,7 +176,6 @@ export function OnarvoLive({ start = "overview", adding = false, label }: { star
                 ) : null}
                 <span className="oc-tab-text">
                   {t.label}
-                  {t.id === "reviews" && pending ? <span className="oc-tab-count"> {pending}</span> : null}
                 </span>
               </button>
             ))}

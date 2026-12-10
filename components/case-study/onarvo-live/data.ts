@@ -257,16 +257,45 @@ export const RULES: Rule[] = [
   },
 ];
 
-/** The first rule that matches, top to bottom. Clauses are read left to right. */
+/** Whether one rule catches a dose. Clauses are read left to right. */
+export function ruleMatches(r: Rule, outcome: Outcome, medId: string) {
+  if (!r.enabled || r.conditions.length === 0) return false;
+  let result = false;
+  r.conditions.forEach((c, i) => {
+    const hit = c.value === "any" || (c.field === "outcome" ? c.value === outcome : c.value === medId);
+    result = i === 0 ? hit : c.join === "and" ? result && hit : result || hit;
+  });
+  return result;
+}
+
+/** The first rule that matches, top to bottom. */
 export function matchRule(rules: Rule[], outcome: Outcome, medId: string) {
-  return rules.find((r) => {
-    if (!r.enabled || r.conditions.length === 0) return false;
-    let result = false;
-    r.conditions.forEach((c, i) => {
-      const hit = c.value === "any" || (c.field === "outcome" ? c.value === outcome : c.value === medId);
-      result = i === 0 ? hit : c.join === "and" ? result && hit : result || hit;
+  return rules.find((r) => ruleMatches(r, outcome, medId));
+}
+
+export type RuleShadow = { byId: string; byIndex: number; coveredByOne: boolean };
+
+/**
+ * For each rule, whether it can never run: every dose it could catch is caught by an earlier rule first,
+ * or no dose can match it at all. Same check as the Onarvo app.
+ */
+export function ruleShadows(rules: Rule[], medIds: string[]): (RuleShadow | null)[] {
+  return rules.map((rule, index) => {
+    if (!rule.enabled) return null;
+    const ids = new Set(medIds);
+    rule.conditions.forEach((c) => {
+      if (c.field === "medication" && c.value !== "any") ids.add(c.value);
     });
-    return result;
+    const open = { ...rule, enabled: true };
+    const cases: [Outcome, string][] = [];
+    OUTCOMES.forEach(({ value }) => ids.forEach((id) => ruleMatches(open, value, id) && cases.push([value, id])));
+    if (cases.length === 0) return { byId: "", byIndex: 0, coveredByOne: false };
+    const earlier = rules.slice(0, index).filter((r) => r.enabled);
+    if (!cases.every(([o, m]) => earlier.some((r) => ruleMatches(r, o, m)))) return null;
+    const hits = earlier.filter((r) => cases.some(([o, m]) => ruleMatches(r, o, m)));
+    const covered = hits.filter((r) => cases.every(([o, m]) => ruleMatches(r, o, m)));
+    const by = covered[0] ?? hits[0];
+    return by ? { byId: by.id, byIndex: rules.indexOf(by) + 1, coveredByOne: covered.length > 0 } : null;
   });
 }
 

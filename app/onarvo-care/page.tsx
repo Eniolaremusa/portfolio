@@ -5,7 +5,7 @@ import { RdShell } from "@/components/redesign/RdShell";
 
 /*
  * Onarvo Care: a self-initiated look back at the medication flow Eniola designed for Onarvo Care.
- * Not shipped, no metrics. Source: Eniola's notes (Dec 2026). Nothing here goes beyond them.
+ * The redesign is not shipped and has no metrics. Role, scale and the review-time outcome are from Eniola's audit notes (Dec 2026).
  */
 
 export const metadata: Metadata = {
@@ -26,6 +26,7 @@ const toc = [
   { id: "prescribing", label: "Adding a medication" },
   { id: "monitoring", label: "Monitoring" },
   { id: "follow-up", label: "Rules and reviews" },
+  { id: "considered", label: "Risks and trade-offs" },
   { id: "looking-back", label: "Looking back" },
 ];
 
@@ -37,8 +38,8 @@ export default function OnarvoCarePage() {
           title="Onarvo Care"
           deck="Revisiting the medication history workflow I built for Onarvo Care in 2022, and how I would rethink its problems today."
           meta={[
-            { label: "Role", value: "Product designer" },
-            { label: "Project", value: "Self-initiated redesign" },
+            { label: "Role", value: "Design lead (2022)" },
+            { label: "Project", value: "Platform redesign" },
             { label: "Focus", value: "Medication management" },
           ]}
         />
@@ -47,13 +48,15 @@ export default function OnarvoCarePage() {
 
         <Section id="context" title="A look back at my own work">
           <p>
-            Onarvo builds software for care companies. Alongside Onarvo Desk, I designed the medication tools in Onarvo
-            Care, which care managers and carers use every day.
+            Onarvo builds software for care companies. In 2022 I was design lead on Onarvo Care, the product care
+            managers and carers use every day, and it supported more than 30 caregivers. I designed its medication
+            tools. Once teams were using them, reviewing a patient&rsquo;s medication came down to a matter of
+            minutes.
           </p>
           <p>
-            This isn&rsquo;t a shipped project. I went back to the medication flow I designed then and asked what I
-            would change with what I know now. There are no metrics here, only the old screens, the new ones and the
-            reasoning between them.
+            It worked, but it had limits I can see more clearly now. So I went back to the medication flow and asked
+            what I would change today. Every screen below has a toggle: Today is the redesign, which you can click
+            through, and 2022 is what shipped.
           </p>
         </Section>
 
@@ -68,7 +71,6 @@ export default function OnarvoCarePage() {
               Adding a medication meant one long form: drug, support required, type, dose, route, frequency, timing,
               first dose and visits, all at once.
             </li>
-            <li>Tables were text only, so telling a cream from a tablet meant reading every row.</li>
             <li>
               Monitoring was a monthly grid with a column for every day. It scrolled sideways, squeezed statuses into
               codes like n/v, n/b and n/t, and recorded a missed dose without doing anything about it.
@@ -84,6 +86,11 @@ export default function OnarvoCarePage() {
           <p>
             A care manager can see how the patient is doing, and whether anything is waiting on them, before opening a
             single prescription.
+          </p>
+          <p>
+            &ldquo;Needs attention&rdquo; has one meaning here: a review that is still open, which is a recorded dose a
+            rule caught that nobody has signed off yet. The latest two sit at the top right, with the rest a click
+            away. Everything else on the overview is reference, there for when it&rsquo;s needed.
           </p>
           <LiveFigure
             label="Onarvo Care, patient overview"
@@ -161,6 +168,34 @@ export default function OnarvoCarePage() {
             </li>
           </ul>
           <LiveFigure label="Onarvo Care, rules" start="rules" caption="Rules run top to bottom; the first match decides." />
+          <p>If a rule can never run because one above it catches the same doses first, it says so and offers to move up.</p>
+          <p>
+            Reviews are where a rule&rsquo;s work lands. Each one shows the medication, the dose that was missed, who
+            recorded it and which rule sent it there. The manager writes what happened and what was done, then marks
+            it reviewed. The recorded outcome stays as it was, so the history is never rewritten, and the note sits
+            beside it for whoever looks next.
+          </p>
+          <LiveFigure
+            label="Onarvo Care, reviews"
+            start="reviews"
+            caption="Every missed dose a rule catches ends up here until someone signs it off."
+          />
+        </Section>
+
+        <Section id="considered" title="Risks and trade-offs">
+          <p>Rules act on health events, sometimes by telling people outside the care team. That brings risks the design has to answer.</p>
+          <ul>
+            <li>
+              <strong>Consent and privacy.</strong> A message to a GP or next of kin shares health information outside the
+              care company. Under UK GDPR that needs a lawful basis, and for family, consent recorded on the patient&rsquo;s
+              record. Without it, the next-of-kin action wouldn&rsquo;t be available.
+            </li>
+            <li>
+              <strong>Alert fatigue.</strong> Every rule that fires creates a review. If the rules are too broad,
+              managers get a queue they learn to ignore. Repeat misses for the same medication should group into one
+              review rather than pile up.
+            </li>
+          </ul>
         </Section>
 
         <Section id="looking-back" title="Looking back">

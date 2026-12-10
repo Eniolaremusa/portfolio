@@ -98,16 +98,13 @@ export function AddFlow({ live, onClose }: { live: Live; onClose: () => void }) 
     set({ form, route: keep ? d.route : SUGGESTED_ROUTE[form], site: "", amount: "" });
   }
 
-  function next() {
-    if (step === 0 && !valid) {
+  /** Steps can be visited in any order. Only adding checks the details, and sends you back to fix them. */
+  function add() {
+    if (!valid || !d.form) {
       setTried(true);
+      setStep(0);
       return;
     }
-    setStep(step + 1);
-  }
-
-  function add() {
-    if (!d.form) return;
     live.addMed({
       id: `${d.name.toLowerCase().replace(/\W+/g, "-")}-${Date.now()}`,
       name: d.name.trim().replace(/^\w/, (c) => c.toUpperCase()),
@@ -144,7 +141,7 @@ export function AddFlow({ live, onClose }: { live: Live; onClose: () => void }) 
               <button
                 type="button"
                 aria-current={i === step ? "step" : undefined}
-                onClick={() => (i <= step || valid ? setStep(i) : setTried(true))}
+                onClick={() => setStep(i)}
               >
                 <Icon name={s.icon} size={17} />
                 {s.label}
@@ -340,7 +337,7 @@ export function AddFlow({ live, onClose }: { live: Live; onClose: () => void }) 
                   <dl className="oc-facts-list oc-review-sum">
                     {(
                       [
-                        ["Medication", `${d.name} ${d.strength} ${d.unit}`],
+                        ["Medication", d.name.trim() ? [d.name, d.strength && `${d.strength} ${d.unit}`].filter(Boolean).join(" ") : ""],
                         ["Form", d.form ? formLabel(d.form) : ""],
                         ["Route", d.route],
                         ...(needsSite ? [["Site", regionLabel(d.site)]] : []),
@@ -354,10 +351,11 @@ export function AddFlow({ live, onClose }: { live: Live; onClose: () => void }) 
                     ).map(([k, v]) => (
                       <div key={k}>
                         <dt>{k}</dt>
-                        <dd>{v}</dd>
+                        <dd className={v.trim() ? undefined : "oc-3"}>{v.trim() || "Not set"}</dd>
                       </div>
                     ))}
                   </dl>
+                  {!valid ? <p className="oc-hint">Some medication details are missing. Fill them in before adding.</p> : null}
                   <p className={allergy ? "oc-error" : "oc-hint"}>
                     {allergy
                       ? `${PATIENT.name} is allergic to ${allergy.toLowerCase()}. Check with the prescriber before adding.`
@@ -373,7 +371,7 @@ export function AddFlow({ live, onClose }: { live: Live; onClose: () => void }) 
                   </button>
                 ) : null}
                 {step < 2 ? (
-                  <button type="button" className="oc-btn oc-btn-brand oc-btn-lg" onClick={next}>
+                  <button type="button" className="oc-btn oc-btn-brand oc-btn-lg" onClick={() => setStep(step + 1)}>
                     Continue
                   </button>
                 ) : (

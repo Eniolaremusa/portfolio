@@ -1,13 +1,11 @@
 "use client";
 
-import { PATIENT } from "./data";
+import { PATIENT, shortDate } from "./data";
 import { Icon } from "./icons";
-import type { Live } from "./OnarvoLive";
+import { OutcomeBadge, medName, type Live } from "./OnarvoLive";
 
 export function Overview({ live }: { live: Live }) {
-  const active = live.meds.filter((m) => m.status === "active");
-  const prn = active.filter((m) => m.slots.length === 0).length;
-  const pending = live.reviews.filter((r) => r.status === "pending").length;
+  const pending = live.reviews.filter((r) => r.status === "pending");
 
   return (
     <div className="oc-overview">
@@ -70,27 +68,36 @@ export function Overview({ live }: { live: Live }) {
       </div>
 
       <div className="oc-ov-right">
-        <p className="oc-label">Medication summary</p>
-        <div className="oc-stats">
-          <button type="button" className="oc-stat" onClick={() => live.go("prescriptions")}>
-            <span>{active.length - prn}</span>
-            <span className="oc-2">active medications</span>
-          </button>
-          <button type="button" className="oc-stat" onClick={() => live.go("prescriptions")}>
-            <span>{prn}</span>
-            <span className="oc-2">{prn === 1 ? "PRN" : "PRNs"}</span>
-          </button>
-        </div>
-        {pending ? (
+        <div className="oc-label oc-label-row">
+          <span>Reviews</span>
           <button type="button" className="oc-quiet-link" onClick={() => live.go("reviews")}>
-            {pending} {pending === 1 ? "review" : "reviews"} waiting
+            View more
             <Icon name="AltArrowRight" size={14} />
           </button>
-        ) : null}
+        </div>
+        {pending.length ? (
+          <ul className="oc-review-list">
+            {pending.slice(0, 2).map((v) => (
+              <li key={v.id}>
+                <button type="button" className="oc-review" onClick={() => live.go("reviews")}>
+                  <span className="oc-review-top">
+                    <span className="oc-dose-name">{medName(live.meds, v.medId)}</span>
+                    <OutcomeBadge outcome={v.outcome} />
+                  </span>
+                  <span className="oc-2 oc-block">
+                    {v.rule} · {v.assignee} · {shortDate(v.day)}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="oc-2">Nothing waiting for review.</p>
+        )}
 
         <p className="oc-label oc-label-gap">Recent activity</p>
         <ul className="oc-recent">
-          {live.activity.slice(0, 6).map((a) => (
+          {live.activity.slice(0, 4).map((a) => (
             <li key={a.id}>
               <span>{a.text}</span>
               <span className="oc-3">{a.when}</span>

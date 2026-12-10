@@ -152,10 +152,6 @@
 .oc-tab-text {
   position: relative;
 }
-.oc-tab-count {
-  color: var(--ink-3);
-}
-
 /* ---------- Screens ---------- */
 
 .oc-stage {
@@ -417,6 +413,16 @@
   margin-bottom: 10px;
   font-weight: 500;
 }
+.oc-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.oc-label-row .oc-quiet-link {
+  margin-top: 0;
+  font-weight: 400;
+}
 .oc-label-gap {
   margin-top: 22px;
 }
@@ -585,23 +591,6 @@
 .oc-contact-icons button:hover {
   background: #fff;
   color: var(--ink);
-}
-.oc-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.oc-stat {
-  display: grid;
-  gap: 2px;
-  padding: 12px 14px !important;
-  border-radius: 12px;
-  background: var(--muted) !important;
-  text-align: left;
-  transition: background-color 160ms var(--ease);
-}
-.oc-stat:hover {
-  background: #e8e9e5 !important;
 }
 .oc-recent,
 .oc-activity {
@@ -1134,6 +1123,28 @@
 .oc-rule[data-off] .oc-rule-sec {
   opacity: 0.5;
 }
+.oc-rule-warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 9px 16px;
+  border-bottom: 1px solid #f0e2c4;
+  background: #fbf6ee;
+  color: #8a5a12;
+  font-size: 13px;
+}
+.oc-rule-warn p {
+  margin: 0;
+}
+.oc-rule-warn button {
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #e4d3b0;
+  text-underline-offset: 2px;
+}
 .oc-rule-head {
   display: flex;
   align-items: center;
@@ -1645,6 +1656,7 @@
 }
 .oc-fig-stack {
   display: grid;
+  position: relative;
 }
 .oc-fig-layer {
   grid-area: 1 / 1;
@@ -1654,6 +1666,9 @@
     transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .oc-fig-layer[data-on="false"] {
+  /* Out of flow, so the figure is only as tall as the view on show and the caption sits right under it. */
+  position: absolute;
+  inset: 0 0 auto 0;
   visibility: hidden;
   opacity: 0;
   transform: scale(0.99);
