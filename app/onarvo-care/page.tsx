@@ -55,8 +55,9 @@ export default function OnarvoCarePage() {
           </p>
           <p>
             It worked, but it had limits I can see more clearly now. So I went back to the medication flow and asked
-            what I would change today. Every screen below has a toggle: Today is the redesign, which you can click
-            through, and 2022 is what shipped.
+            what I would change today. Every screen below is the redesign, and you can click through it. Where
+            there&rsquo;s an original to compare, a toggle switches to the 2022 version. The redesign uses a made-up patient and sample data, dated as if
+            today.
           </p>
         </Section>
 
